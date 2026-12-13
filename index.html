@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ISIRA | Alta Perfumería & Comercio Nacional Perú</title>
+  <link rel="icon" id="faviconLink" href="isidora.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" id="appleIconLink" href="isidora.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111114;
+      --mut: #6b6b73;
+      --line: #eae6e8;
+      --soft: #f8f7f8;
+      --blush: #f7eff2;
+      --acc: #111114;
+      --silver: #d4d2d8;
+      --accent-dark: #18181c;
+      --card: #fcfbfc;
+      /* Paleta exclusiva del encabezado original rosa blush y dorado */
+      --hdr-bg: #fdfbfb;
+      --hdr-blush: #f9eef2;
+      --hdr-line: #eedce3;
+      --hdr-gold: #b8893a;
+      --hdr-gold-soft: rgba(184, 137, 58, 0.16);
+      --hdr-fg: #1a1618;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.dark-mode {
+      --bg: #0c0c0e;
+      --fg: #f5f3f4;
+      --mut: #9e9ba3;
+      --line: #232329;
+      --soft: #151519;
+      --blush: #1d181b;
+      --acc: #ffffff;
+      --silver: #a1a1aa;
+      --accent-dark: #f4f4f6;
+      --card: #131317;
+      --hdr-bg: #141113;
+      --hdr-blush: #21181c;
+      --hdr-line: #32242a;
+      --hdr-gold: #d4af37;
+      --hdr-gold-soft: rgba(212, 175, 55, 0.2);
+      --hdr-fg: #f7f2f4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; max-width: 100%; overflow-x: hidden; touch-action: manipulation; }
+    body { background: var(--bg); color: var(--fg); font: 15px/1.5 "Montserrat", "Helvetica Neue", Arial, sans-serif; transition: background 0.3s, color 0.3s; max-width: 100%; overflow-x: hidden; width: 100%; position: relative; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; touch-action: manipulation; }
+    input, select, textarea { touch-action: manipulation; }
+
+    /* =========================================================================
+       HEADER ORIGINAL RESTAURADO (1 FILA ROSA BLUSH Y DORADO CHAMPÁN)
+       ========================================================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(180deg, var(--hdr-bg) 0%, var(--hdr-blush) 100%);
+      border-bottom: 1px solid var(--hdr-line);
+      box-shadow: 0 4px 20px rgba(184, 137, 58, 0.07);
+      transition: background 0.3s, border-color 0.3s;
+      width: 100%;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4vw;
+      gap: 16px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .brand-img {
+      height: 42px;
+      width: 42px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--hdr-gold);
+      box-shadow: 0 3px 12px rgba(184, 137, 58, 0.22);
+      transition: transform 0.25s ease;
+    }
+    .brand-link:hover .brand-img { transform: scale(1.05); }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--hdr-fg);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--hdr-fg) 25%, var(--hdr-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav button {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      transition: all 0.2s;
+      color: var(--mut);
+    }
+    nav button:hover, nav button.on {
+      border-color: var(--hdr-gold);
+      color: var(--hdr-fg);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--hdr-line);
+      border-radius: 24px;
+      padding: 6px 14px;
+      gap: 8px;
+      width: 205px;
+      transition: all 0.25s;
+    }
+    body.dark-mode .search { background: rgba(20, 17, 19, 0.85); }
+    .search svg { color: var(--hdr-gold); flex: none; }
+    .search input {
+      border: 0;
+      background: none;
+      outline: 0;
+      color: var(--hdr-fg);
+      width: 100%;
+      font-size: 13px;
+    }
+    .search:focus-within {
+      border-color: var(--hdr-gold);
+      box-shadow: 0 0 0 3px var(--hdr-gold-soft);
+    }
+
+    .curr-btn {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--hdr-gold);
+      color: var(--hdr-fg);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 20px;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    body.dark-mode .curr-btn { background: rgba(20, 17, 19, 0.85); }
+    .curr-btn:hover { background: var(--hdr-gold); color: #ffffff; }
+
+    .ic {
+      position: relative;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      transition: background 0.2s, color 0.2s;
+      color: var(--hdr-fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ic:hover { background: var(--hdr-gold-soft); color: var(--hdr-gold); }
+
+    .badge {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      background: var(--hdr-gold);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 700;
+      border-radius: 50%;
+      min-width: 15px;
+      height: 15px;
+      display: grid;
+      place-items: center;
+    }
+
+    @media(max-width: 900px) {
+      .header-inner { flex-wrap: wrap; padding: 10px 3.5vw; gap: 10px; }
+      .brand-img { height: 36px; width: 36px; }
+      .brand-title { font-size: 22px; letter-spacing: 0.2em; }
+      nav { order: 3; width: 100%; border-top: 1px solid var(--hdr-line); padding-top: 7px; gap: 22px; }
+      .search { width: 150px; padding: 5px 11px; }
+      .search input { font-size: 16px; }
+    }
+
+    @media(max-width: 540px) {
+      .search { order: 2; width: 100%; }
+      .header-actions { gap: 4px; }
+      .curr-btn { padding: 4px 8px; font-size: 9.5px; }
+      .ic { width: 31px; height: 31px; }
+    }
+
+    /* =========================================================================
+       HERO BANNER PRINCIPAL
+       ========================================================================= */
+    .hero {
+      min-height: 62vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      padding: 5vw 8vw;
+      background: #0c0c0e;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      gap: 40px;
+      width: 100%;
+    }
+    .hero-vid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(10, 10, 13, 0.56) 0%, rgba(14, 14, 18, 0.22) 55%, rgba(10, 10, 13, 0.45) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hc { position: relative; z-index: 2; }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      padding-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+    }
+    .hero h1 { font: 500 clamp(28px, 4.4vw, 54px)/1.12 "Cormorant Garamond", Georgia, serif; margin-bottom: 16px; text-shadow: 0 4px 20px rgba(0,0,0,0.75); letter-spacing: 0.02em; color: #ffffff; }
+    .hero p { margin-bottom: 26px; max-width: 470px; font-size: 14.5px; font-weight: 400; line-height: 1.65; color: #f4f4f6; text-shadow: 0 2px 12px rgba(0,0,0,0.75); }
+    .btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #111114;
+      padding: 14px 34px;
+      letter-spacing: 0.18em;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .btn:hover { background: #111114; color: #ffffff; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.5); }
+
+    .hp2 { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; }
+    .hp2 img {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.75), 0 0 0 1px rgba(255, 255, 255, 0.32);
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .hp2 img:hover { transform: scale(1.03); }
+
+    .dots { position: absolute; bottom: 20px; left: 8vw; display: flex; gap: 8px; z-index: 3; }
+    .dots i { width: 32px; height: 3px; background: rgba(255,255,255,0.4); cursor: pointer; transition: background 0.3s; border-radius: 2px; }
+    .dots i.on { background: #ffffff; }
+
+    .ha { position: absolute; top: 50%; z-index: 3; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.16); color: #fff; font-size: 20px; display: grid; place-items: center; backdrop-filter: blur(6px); transition: all 0.2s; transform: translateY(-50%); border: 1px solid rgba(255,255,255,0.3); }
+    .ha:hover { background: #ffffff; color: #0c0c0e; border-color: #ffffff; }
+    .ha.l { left: 16px; } .ha.r { right: 16px; }
+
+    @media(max-width: 767px) {
+      .hero { grid-template-columns: 1fr; padding: 34px 5vw 46px; text-align: center; gap: 18px; min-height: auto; }
+      .hero h1 { font-size: 27px; margin-bottom: 10px; }
+      .hero p { font-size: 13px; margin-bottom: 18px; max-width: 100%; }
+      .btn { padding: 11px 26px; font-size: 10px; }
+      .hp2 img { max-width: 195px; aspect-ratio: 4/5; }
+      .dots { left: 50%; transform: translateX(-50%); bottom: 12px; }
+      .ha { top: 58%; width: 34px; height: 34px; font-size: 17px; }
+      .ha.l { left: 8px; } .ha.r { right: 8px; }
+    }
+
+    /* =========================================================================
+       SECCIONES DE CATÁLOGO PRINCIPAL ISIRA
+       ========================================================================= */
+    .sec { padding: 44px 5vw; width: 100%; }
+    .sec h2 { font: 500 30px "Cormorant Garamond", Georgia, serif; text-align: center; margin-bottom: 28px; position: relative; color: var(--fg); letter-spacing: 0.03em; }
+    .sec h2::after { content: ""; display: block; width: 45px; height: 2px; background: var(--fg); margin: 12px auto 0; }
+
+    @media(max-width: 767px) {
+      .sec { padding: 28px 4vw; }
+      .sec h2 { font-size: 24px; margin-bottom: 18px; }
+    }
+
+    .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+    .cat { aspect-ratio: 4/5; background: var(--card); border-radius: 16px; position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 18px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; cursor: pointer; border: 0; transition: transform 0.3s, box-shadow 0.3s; }
+    .cat .ci { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s; }
+    .cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 40%, rgba(10,10,14,0.86)); }
+    .cat span { position: relative; z-index: 2; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.6); text-align: left; }
+    .cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.16); }
+    .cat:hover .ci { transform: scale(1.07); }
+
+    @media(max-width: 767px) {
+      .cats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .cat { padding: 10px 8px; font-size: 9px; border-radius: 12px; letter-spacing: 0.05em; }
+    }
+
+    .tools { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 24px; align-items: center; }
+    .tools-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { padding: 7px 18px; border-radius: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); background: var(--soft); color: var(--mut); transition: all 0.2s; }
+    .pill:hover { border-color: var(--fg); color: var(--fg); }
+    .pill.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    select { background: var(--soft); color: var(--fg); border: 1px solid var(--line); padding: 8px 14px; font: inherit; font-size: 13px; border-radius: 20px; outline: 0; cursor: pointer; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; width: 100%; }
+    .p { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; position: relative; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.03); min-width: 0; user-select: none; }
+    .p:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgba(0,0,0,0.1); border-color: var(--fg); }
+
+    .ph { aspect-ratio: 3/4; background: var(--soft); border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; margin-bottom: 12px; }
+    .ph img.prod-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease, opacity 0.3s ease; display: block; }
+    .p:hover .ph img.prod-img { transform: scale(1.06); }
+    .ph::after { content: "Vista rápida"; position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 10px); background: rgba(255,255,255,0.95); color: #111114; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.12); z-index: 3; }
+    .p:hover .ph::after { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ESTADO AGOTADO SUAVE Y NÍTIDO */
+    .p.sold-out .ph img.prod-img,
+    .p.sold-out .gift-card-wrap {
+      filter: grayscale(35%) brightness(0.96);
+      opacity: 0.84;
+    }
+    .p.sold-out .ph::after { display: none; }
+    .sold-out-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .sold-out-badge {
+      background: rgba(17, 17, 20, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 6px 15px;
+      border-radius: 24px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }
+    .add.sold-out-btn { background: var(--soft); border: 1px solid var(--line); color: var(--mut); cursor: not-allowed; opacity: 0.9; }
+    .add.sold-out-btn:hover { background: var(--soft); color: var(--mut); transform: none; }
+
+    .gift-card-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b14; transition: filter 0.3s ease, opacity 0.3s ease; }
+    .gift-card-wrap .gift-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .p:hover .gift-card-wrap .gift-bg { transform: scale(1.07); }
+    .gift-card-wrap .gift-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 8, 18, 0.55) 0%, rgba(4, 8, 18, 0.48) 50%, rgba(4, 8, 18, 0.78) 100%); }
+    .gift-card-wrap .gift-overlay-svg { position: relative; z-index: 2; width: 100%; height: 100%; display: block; }
+
+    .tags-wrap { position: absolute; top: 20px; left: 20px; z-index: 6; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; pointer-events: none; }
+    .tag { background: #111114; color: #ffffff; border: 1px solid rgba(255,255,255,0.28); font-size: 9px; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 20px; font-weight: 700; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .tag.tag-sold { background: rgba(17, 17, 20, 0.78); border: 1px solid rgba(255, 255, 255, 0.65); color: #ffffff; }
+
+    .heart { position: absolute; top: 20px; right: 20px; z-index: 6; font-size: 16px; background: #ffffff; color: #111114; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: transform 0.2s, color 0.2s; }
+    .heart:hover { transform: scale(1.15); }
+    .heart.on { color: #e11d48; }
+
+    .p-cat { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--mut); font-weight: 600; margin-bottom: 3px; display: block; }
+    .p h3 { font: 600 17px/1.3 "Cormorant Garamond", Georgia, serif; color: var(--fg); }
+    .p .pr { font-size: 15.5px; font-weight: 700; margin-top: 8px; color: var(--fg); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+
+    .add { width: 100%; border-radius: 12px; background: var(--fg); color: var(--bg); border: 0; padding: 11px; margin-top: 14px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; transition: all 0.2s; }
+    .add:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    @media(max-width: 767px) {
+      .grid { gap: 10px; }
+      .p { padding: 10px; border-radius: 14px; }
+      .p-cat { font-size: 9px; }
+      .p h3 { font-size: 15px; }
+      .p .pr { font-size: 14px; margin-top: 5px; }
+      .add { padding: 9px; font-size: 10px; margin-top: 10px; border-radius: 10px; }
+      .tags-wrap { top: 14px; left: 14px; gap: 3px; }
+      .tag { font-size: 8px; padding: 2px 7px; }
+      .heart { top: 14px; right: 14px; width: 28px; height: 28px; font-size: 14px; }
+      .sold-out-badge { padding: 5px 11px; font-size: 9px; letter-spacing: 0.12em; }
+      .tools { margin-bottom: 16px; gap: 8px; }
+      .pill { padding: 5px 12px; font-size: 10px; }
+      select { font-size: 16px; padding: 6px 12px; }
+    }
+
+    /* SECCIÓN DE OPINIONES DE CLIENTES */
+    .reviews-sec { padding: 50px 5vw; background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background 0.3s; }
+    .reviews-container { max-width: 900px; margin: 0 auto; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+    .review-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
+    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .review-author { font-weight: 700; font-size: 14px; color: var(--fg); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .verified-badge { font-size: 9px; background: rgba(17, 17, 20, 0.08); color: var(--fg); border: 1px solid var(--line); padding: 2px 7px; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .review-stars { color: var(--fg); font-size: 14px; letter-spacing: 2px; flex-shrink: 0; }
+    .review-product { font-size: 11px; color: var(--mut); font-weight: 600; margin-bottom: 6px; }
+    .review-text { font-size: 13px; color: var(--mut); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+    .review-date { font-size: 10px; color: var(--mut); opacity: 0.8; }
+
+    .review-form-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.04); }
+    .review-form-box h3 { font: 500 22px "Cormorant Garamond", Georgia, serif; margin-bottom: 16px; color: var(--fg); text-align: center; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+    @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; } }
+    .review-form-box input, .review-form-box select, .review-form-box textarea { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 12px 14px; border-radius: 10px; font-size: 13px; outline: none; transition: border-color 0.2s; font-family: inherit; margin-bottom: 14px; }
+    .review-form-box input:focus, .review-form-box select:focus, .review-form-box textarea:focus { border-color: var(--fg); }
+    .review-form-box textarea { resize: vertical; min-height: 90px; }
+    .submit-review-btn { background: var(--fg); color: var(--bg); border: none; width: 100%; padding: 14px; border-radius: 25px; font-weight: 700; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.2s; }
+    .submit-review-btn:hover { opacity: 0.88; }
+
+    @media(max-width: 767px) {
+      .reviews-sec { padding: 30px 4vw; }
+      .review-form-box { padding: 16px; border-radius: 12px; }
+      .review-form-box input, .review-form-box select, .review-form-box textarea { padding: 11px; font-size: 16px; }
+      .submit-review-btn { padding: 12px; font-size: 11px; }
+    }
+
+    /* WhatsApp Group Sec */
+    .chan { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 60px 5vw; border-radius: 20px; margin: 30px 5vw; box-shadow: 0 14px 36px rgba(0,0,0,0.18); border: 1px solid rgba(255,255,255,0.2); }
+    .chan-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+    .chan-overlay { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(12, 12, 16, 0.78), rgba(24, 22, 28, 0.65) 60%, rgba(12, 12, 16, 0.78)); z-index: 1; pointer-events: none; }
+    .chan-content { position: relative; z-index: 2; }
+    .chan .k { letter-spacing: 0.3em; color: #ffffff; font-size: 10.5px; font-weight: 700; margin-bottom: 10px; display: block; opacity: 0.85; }
+    .chan h2 { font: 500 clamp(24px, 4vw, 38px)/1.15 "Cormorant Garamond", Georgia, serif; margin: 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .chan p { opacity: 0.92; max-width: 480px; margin: 0 auto 20px; font-size: 14px; color: #f4f4f6; }
+    .chan ul { list-style: none; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .chan li { border: 1px solid rgba(255,255,255,0.45); padding: 4px 14px; border-radius: 30px; font-size: 11px; letter-spacing: 0.08em; backdrop-filter: blur(4px); color: #ffffff; }
+    .chan .wb { display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #fff; padding: 12px 26px; border-radius: 30px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: transform 0.2s; font-size: 13px; }
+    .chan .wb:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.6); }
+
+    @media(max-width: 767px) {
+      .chan { padding: 36px 4vw; margin: 20px 4vw; border-radius: 14px; }
+      .chan h2 { font-size: 22px; }
+      .chan p { font-size: 12px; }
+    }
+
+    /* Footer */
+    footer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 40px 5vw; font-size: 12px; color: var(--mut); border-top: 1px solid var(--line); background: var(--soft); transition: background 0.3s; width: 100%; }
+    footer h4 { color: var(--fg); letter-spacing: 0.14em; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; font-weight: 700; }
+    footer p { margin-bottom: 6px; cursor: pointer; transition: color 0.2s; }
+    footer p:hover { color: var(--fg); }
+
+    @media(max-width: 767px) {
+      footer { padding: 30px 4vw 90px; gap: 16px; font-size: 11px; }
+    }
+
+    /* Drawer / Cart */
+    .ov { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; display: none; backdrop-filter: blur(2px); }
+    .ov.on { display: block; }
+    .drawer { position: fixed; top: 0; right: -100%; width: min(380px, 100%); height: 100%; background: var(--bg); color: var(--fg); z-index: 110; transition: right 0.3s ease, background 0.3s; display: flex; flex-direction: column; box-shadow: -5px 0 25px rgba(0,0,0,0.15); }
+    .drawer.on { right: 0; }
+    .dh { display: flex; justify-content: space-between; padding: 18px; border-bottom: 1px solid var(--line); font: 22px "Cormorant Garamond", Georgia, serif; color: var(--fg); }
+    .items { flex: 1; overflow-y: auto; padding: 16px; }
+    .it { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; align-items: center; }
+    .it img { width: 56px; height: 70px; object-fit: cover; border-radius: 6px; }
+    .q { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .q button { border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; font-size: 12px; }
+    .ft { padding: 16px 18px; border-top: 1px solid var(--line); background: var(--soft); }
+    .cart-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .cart-meta input, .cart-meta select {
+      width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; outline: none;
+    }
+    .cart-meta input:focus, .cart-meta select:focus { border-color: var(--fg); }
+    .row { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
+    .go { width: 100%; background: var(--fg); color: var(--bg); padding: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; margin-top: 10px; border-radius: 25px; transition: all 0.2s; }
+    .go:hover { opacity: 0.88; }
+
+    /* Quickview Modal & Post-Purchase Review Modal */
+    .qvw { position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 120; display: none; place-items: center; padding: 12px; backdrop-filter: blur(5px); }
+    .qvw.on { display: grid; }
+    .qvb { background: var(--bg); color: var(--fg); max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px; position: relative; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.25); border: 1px solid var(--line); }
+    .qvb img.qv-main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; }
+    .qvb h3 { font: 600 24px "Cormorant Garamond", Georgia, serif; margin-bottom: 6px; }
+    .qvx { position: absolute; top: 10px; right: 14px; font-size: 22px; color: var(--mut); z-index: 10; }
+
+    .post-review-box { background: var(--bg); color: var(--fg); max-width: 460px; width: 100%; padding: 28px 24px; position: relative; border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid var(--fg); }
+    .post-review-box h3 { font: 500 24px "Cormorant Garamond", Georgia, serif; margin-bottom: 8px; text-align: center; }
+    .post-review-box p { font-size: 13px; color: var(--mut); text-align: center; margin-bottom: 18px; line-height: 1.5; }
+    .post-review-box input, .post-review-box select, .post-review-box textarea { width: 100%; border: 1px solid var(--line); background: var(--soft); color: var(--fg); padding: 11px 14px; border-radius: 10px; font-size: 16px; outline: none; font-family: inherit; margin-bottom: 12px; }
+    .post-review-box input:focus, .post-review-box select:focus, .post-review-box textarea:focus { border-color: var(--fg); }
+    .post-review-box textarea { resize: vertical; min-height: 85px; }
+
+    @media(min-width: 768px) {
+      .cats { grid-template-columns: repeat(3, 1fr); }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+      .qvb { grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; max-width: 720px; }
+      footer { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* =========================================================================
+       BOTONES FLOTANTES: GLASSMORPHISM BLANCO Y COLORES ORIGINALES
+       ========================================================================= */
+    .floating-socials {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 60;
+      padding: 10px 9px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(17, 17, 20, 0.16);
+      box-shadow: 0 12px 34px rgba(17, 17, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    body.dark-mode .floating-socials {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .fs-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .fs-icon svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.28s ease;
+    }
+
+    .fs-icon:hover {
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .fs-icon:hover svg {
+      transform: scale(1.08);
+    }
+
+    .fs-icon::before {
+      content: attr(data-label);
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #111114;
+      border: 1px solid rgba(17, 17, 20, 0.15);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .fs-icon:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .fs-icon.ai {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      overflow: visible;
+      background: #ffffff;
+      border: 2px solid #111114;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .fs-icon.ai img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .fs-icon.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    }
+
+    .fs-icon.tk {
+      background: #010101;
+      box-shadow: -1.5px -1.5px 0 #25f4ee, 1.5px 1.5px 0 #fe2c55, 0 5px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .fs-icon.wa {
+      background: #25d366;
+    }
+
+    .fs-icon.wa::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(37, 211, 102, 0.55);
+      animation: pl 2.4s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pl {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    @media(max-width: 767px) {
+      .floating-socials { right: 10px; bottom: 14px; gap: 9px; padding: 7px 6px; }
+      .fs-icon { width: 39px; height: 39px; }
+      .fs-icon.ai { width: 43px; height: 43px; }
+      .fs-icon svg { width: 17px; height: 17px; }
+      .fs-icon::before { display: none; }
+    }
+
+    /* =========================================================================
+       PANEL CHAT ASISTENTE IA
+       ========================================================================= */
+    .ai-chat-box {
+      position: fixed;
+      right: 88px;
+      bottom: 22px;
+      width: min(395px, calc(100vw - 24px));
+      background: var(--bg);
+      color: var(--fg);
+      border: 1.5px solid #111114;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: aiPopIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes aiPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ai-chat-box.on { display: flex; }
+
+    .ai-head {
+      background: linear-gradient(135deg, #0d0d10 0%, #1b1b22 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .ai-head-profile { display: flex; align-items: center; gap: 11px; }
+    .ai-head-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      flex-shrink: 0;
+    }
+    .ai-head-info { display: flex; flex-direction: column; line-height: 1.25; }
+    .ai-head-info b { font: 600 15px "Cormorant Garamond", Georgia, serif; letter-spacing: 0.16em; color: #ffffff; text-transform: uppercase; }
+    .ai-head-sub { font-size: 9.5px; color: #b5b0b4; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+    .ai-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .ai-close-btn:hover { background: #ffffff; color: #0c0c0e; }
+
+    .ai-msgs {
+      padding: 16px;
+      height: 315px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      background: #f9f8fa;
+    }
+    body.dark-mode .ai-msgs { background: #111115; }
+
+    .ai-msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 90%; }
+    .ai-msg-row.bot { align-self: flex-start; }
+    .ai-msg-row.usr { align-self: flex-end; flex-direction: row-reverse; }
+    .ai-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid #111114; flex-shrink: 0; }
+
+    .msg-bot, .msg-usr { padding: 11px 15px; border-radius: 18px; line-height: 1.52; box-shadow: 0 3px 10px rgba(0,0,0,0.05); word-wrap: break-word; }
+    .msg-bot { background: #ffffff; border: 1px solid var(--line); color: #111114; border-bottom-left-radius: 4px; }
+    body.dark-mode .msg-bot { background: #1a1a20; color: #f4f4f6; border-color: #2b2b34; }
+    .msg-usr { background: #111114; color: #ffffff; border-bottom-right-radius: 4px; }
+    body.dark-mode .msg-usr { background: #ffffff; color: #0c0c0e; font-weight: 500; }
+
+    .ai-typing { font-size: 11px; color: var(--mut); font-style: italic; padding: 6px 12px; }
+
+    .ai-quick { display: flex; gap: 6px; padding: 9px 12px; overflow-x: auto; background: var(--bg); border-top: 1px solid var(--line); }
+    .ai-quick::-webkit-scrollbar { display: none; }
+    .ai-quick button { font-size: 11px; padding: 6px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; font-weight: 500; }
+    .ai-quick button:hover { border-color: var(--fg); }
+
+    .ai-input { display: flex; border-top: 1px solid var(--line); background: var(--bg); padding: 9px 10px; gap: 7px; align-items: center; }
+    .ai-input input { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--fg); border-radius: 22px; padding: 9px 14px; font-size: 15px; outline: none; min-width: 0; transition: border-color 0.2s; }
+    .ai-input input:focus { border-color: var(--fg); }
+    .ai-input button { background: #111114; color: #ffffff; font-weight: 700; font-size: 12px; padding: 9px 16px; border-radius: 22px; letter-spacing: 0.04em; transition: all 0.2s; }
+    .ai-input button:hover { opacity: 0.88; }
+    .ai-input button:disabled { opacity: 0.6; cursor: wait; }
+
+    @media(max-width: 767px) {
+      .ai-chat-box { right: 12px; bottom: 74px; width: calc(100vw - 24px); }
+      .ai-msgs { height: 270px; }
+    }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #111114; color: #ffffff; border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; z-index: 300; display: none; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-align: center; max-width: 90vw; }
+
+    /* =========================================================================
+       PANEL ADMINISTRADOR SECRETO (CINDY1)
+       ========================================================================= */
+    .admin-fab {
+      position: fixed; left: 14px; bottom: 16px; z-index: 90;
+      background: #111114;
+      color: #fff; border: 1.5px solid rgba(255,255,255,0.3);
+      padding: 10px 16px; border-radius: 30px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      display: none; align-items: center; gap: 7px;
+    }
+    .admin-fab.show { display: inline-flex; }
+
+    .adm-ov { position: fixed; inset: 0; background: rgba(10, 10, 14, 0.82); z-index: 220; display: none; place-items: center; padding: 12px; backdrop-filter: blur(6px); }
+    .adm-ov.on { display: grid; }
+
+    .adm-login-box { background: var(--bg); color: var(--fg); width: 100%; max-width: 390px; padding: 28px 24px; border-radius: 20px; border: 1.5px solid var(--fg); box-shadow: 0 25px 60px rgba(0,0,0,0.45); position: relative; }
+    .adm-login-box h3 { font: 500 24px "Cormorant Garamond", Georgia, serif; text-align: center; margin-bottom: 6px; }
+    .adm-login-box p { font-size: 12px; color: var(--mut); text-align: center; margin-bottom: 18px; }
+
+    .adm-panel { background: var(--bg); color: var(--fg); width: 100%; max-width: 1020px; height: 92vh; border-radius: 20px; border: 1.5px solid var(--fg); box-shadow: 0 25px 70px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden; }
+    .adm-top { background: #111114; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .adm-top h3 { font: 500 20px "Cormorant Garamond", Georgia, serif; color: #ffffff; letter-spacing: 0.05em; }
+    .adm-status { font-size: 10px; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,0.14); color: #fff; font-weight: 700; }
+    .adm-tabs { display: flex; gap: 6px; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); overflow-x: auto; flex-shrink: 0; }
+    .adm-tabs::-webkit-scrollbar { display: none; }
+    .adm-tab { padding: 8px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--line); background: var(--bg); color: var(--mut); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
+    .adm-tab.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .adm-body { flex: 1; overflow-y: auto; padding: 20px; }
+    .adm-sec { display: none; }
+    .adm-sec.on { display: block; }
+
+    .adm-grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: start; }
+    @media(max-width: 767px) {
+      .adm-grid-2 { grid-template-columns: 1fr; }
+      .adm-body { padding: 14px; }
+    }
+
+    .adm-field { margin-bottom: 12px; }
+    .adm-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mut); margin-bottom: 5px; }
+    .adm-field input, .adm-field select, .adm-field textarea { width: 100%; border: 1px solid var(--line); background: var(--soft); color: var(--fg); padding: 10px 12px; border-radius: 10px; font-size: 16px; outline: none; font-family: inherit; }
+    .adm-field input:focus, .adm-field select:focus, .adm-field textarea:focus { border-color: var(--fg); }
+    .adm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .file-upload-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px dashed var(--fg); background: var(--soft); color: var(--fg); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; }
+    .file-upload-btn:hover { opacity: 0.85; }
+
+    .adm-btn { background: var(--fg); color: var(--bg); padding: 12px 20px; border-radius: 25px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .adm-btn:hover { opacity: 0.88; }
+    .adm-btn.gold { background: #111114; color: #ffffff; }
+    .adm-btn.danger { background: #dc2626; color: #fff; padding: 7px 12px; font-size: 10px; }
+    .adm-btn.sm { padding: 7px 13px; font-size: 10px; }
+
+    .tpl-preview-wrap { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .tpl-preview-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg); text-align: center; margin-bottom: 12px; }
+    .tpl-card-demo { max-width: 260px; margin: 0 auto; pointer-events: none; }
+
+    .adm-prod-list { display: flex; flex-direction: column; gap: 12px; }
+    .adm-prod-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+    .adm-prod-item img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; }
+    .adm-prod-actions { display: flex; flex-direction: column; gap: 6px; }
+    @media(max-width: 550px) {
+      .adm-prod-item { grid-template-columns: 56px 1fr; }
+      .adm-prod-actions { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
+    }
+
+    .adm-card-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .adm-card-box h4 { font: 500 18px "Cormorant Garamond", Georgia, serif; color: var(--fg); margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    .img-mini-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .img-mini-row img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; border: 1px solid var(--fg); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand-link" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA Perú">
+      <img src="isidora.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
+      <span class="brand-title">ISIRA</span>
+    </a>
+
+    <nav id="nav"></nav>
+
+    <div class="header-actions">
+      <div class="search" id="headerSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="Buscar fragancia..." oninput="render()">
+      </div>
+
+      <button class="curr-btn" id="currencyBtn" title="Cambiar moneda (Soles / Dólares)" onclick="toggleCurrency()">S/. PEN</button>
+
+      <button class="ic" id="darkModeBtn" title="Cambiar Modo Noche/Día" onclick="toggleDarkMode()">
+        <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+
+      <button class="ic" title="Acceso Propietaria" onclick="openAccountOrAdmin()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      </button>
+
+      <button class="ic" title="Favoritos" onclick="toggleFavFilter()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.2-9.4A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 4.9c-1.7 4.7-9.2 9.4-9.2 9.4z"/></svg>
+        <span class="badge" id="fc">0</span>
+      </button>
+
+      <button class="ic" title="Bolsa de Compras" onclick="toggleCart(true)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cc">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================================
+     TIENDA PRINCIPAL ISIRA
+     ========================================================================= -->
+<main id="isiraRetailView">
+  <section class="hero" id="hero">
+    <video autoplay muted loop playsinline webkit-playsinline class="hero-vid">
+      <source src="VICOTRIAAA7.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <button class="ha l" aria-label="Anterior" onclick="prevHero()">‹</button>
+    <button class="ha r" aria-label="Siguiente" onclick="nextHero()">›</button>
+    <div class="hc">
+      <span class="hero-kicker">COLECCIÓN EXCLUSIVA ISIRA PERÚ</span>
+      <h1 id="ht">El Arte de la Fragancia</h1>
+      <p id="hp">Notas exclusivas creadas para perdurar y destacar tu presencia.</p>
+      <a class="btn" href="#tienda" id="hb">Ver Colección</a>
+    </div>
+    <div class="hp2" id="hprod">
+      <img id="heroImg" src="victoria2.jpg" alt="Destacado">
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Compra por categoría</h2>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="sec" id="tienda">
+    <h2 id="stitle">Todos los Productos</h2>
+
+    <div class="tools">
+      <div class="tools-left">
+        <div class="filter-pills" id="filterPills"></div>
+        <span id="count" style="color:var(--mut); font-size:13px;">Cargando...</span>
+      </div>
+      <select id="sort" onchange="render()">
+        <option value="">Ordenar por</option>
+        <option value="a">Precio: menor a mayor</option>
+        <option value="d">Precio: mayor a menor</option>
+        <option value="n">Nombre (A - Z)</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="reviews-sec" id="opiniones">
+    <div class="reviews-container">
+      <h2>Opiniones de nuestros clientes</h2>
+      <p style="text-align:center; color:var(--mut); font-size:13px; margin-bottom:30px;">Reseñas reales verificadas de quienes completaron su compra en ISIRA.</p>
+      
+      <div class="reviews-grid" id="reviewsGrid"></div>
+
+      <div class="review-form-box">
+        <h3>Comparte tu experiencia</h3>
+        <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
+          <div class="form-row">
+            <input type="text" id="reviewName" placeholder="Tu Nombre *" required>
+            <select id="reviewRating" required>
+              <option value="5">★★★★★ (5/5 - ¡Excelente!)</option>
+              <option value="4">★★★★☆ (4/5 - Muy bueno)</option>
+              <option value="3">★★★☆☆ (3/5 - Bueno)</option>
+              <option value="2">★★☆☆☆ (2/5 - Regular)</option>
+              <option value="1">★☆☆☆☆ (1/5 - Malo)</option>
+            </select>
+          </div>
+          <textarea id="reviewComment" placeholder="Cuéntanos cómo fue tu experiencia con tu compra... *" required></textarea>
+          <button type="submit" class="submit-review-btn">Publicar Opinión</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="chan">
+    <video autoplay muted loop playsinline webkit-playsinline class="chan-vid">
+      <source src="pene.mp4" type="video/mp4">
+    </video>
+    <div class="chan-overlay"></div>
+    
+    <div class="chan-content">
+      <span class="k">COMUNIDAD ISIRA</span>
+      <h2>Únete a nuestro grupo oficial de WhatsApp</h2>
+      <p>Accede a ofertas privadas y lanzamientos anticipados.</p>
+      <ul>
+        <li>✦ Lanzamientos VIP</li>
+        <li>✦ Descuentos Únicos</li>
+      </ul>
+      <a class="wb" href="https://chat.whatsapp.com/DRZ7OgROlmn7fprNIMhRSX" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+        Unirme al Grupo
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <h4>ISIRA PERÚ</h4>
+    <p onclick="filterCat('Todos')">Catálogo Principal</p>
+    <p onclick="filterCat('Perfumes')">Perfumes</p>
+    <p onclick="filterCat('Sets de regalo')">Sets de regalo</p>
+  </div>
+  <div>
+    <h4>Ayuda</h4>
+    <p onclick="document.getElementById('opiniones').scrollIntoView({behavior:'smooth'})">Opiniones</p>
+    <p onclick="openWhatsAppContact(event)">Contacto</p>
+  </div>
+  <div>
+    <h4>Legal</h4>
+    <p>Términos</p>
+    <p>Privacidad</p>
+  </div>
+  <div>
+    <h4>Síguenos</h4>
+    <p><a href="https://www.instagram.com/isiraoffical/?hl=es" target="_blank" style="color:inherit;text-decoration:none;">Instagram</a></p>
+    <p><a href="https://www.tiktok.com/@isira.official" target="_blank" style="color:inherit;text-decoration:none;">TikTok</a></p>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<div class="ov" id="ov" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="dr">
+  <div class="dh">
+    <span>Tu Bolsa ISIRA</span>
+    <button onclick="toggleCart(false)">✕</button>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="ft">
+    <div class="cart-meta">
+      <input type="text" id="cartClientName" placeholder="Tu nombre (opcional)">
+      <input type="text" id="cartClientCity" placeholder="Distrito o ciudad de entrega (opcional)">
+      <select id="cartPayMethod">
+        <option value="Yape / Plin">Pago con Yape / Plin</option>
+        <option value="Transferencia Bancaria">Transferencia BCP / Interbank</option>
+        <option value="Contra entrega (Lima)">Contra entrega (Lima)</option>
+      </select>
+    </div>
+    <div class="row" style="font-size:16px; font-weight:700; color:var(--fg);"><span>Total</span><span id="tot">S/. 0.00</span></div>
+    <button class="go" onclick="checkout()">Finalizar pedido por WhatsApp</button>
+  </div>
+</aside>
+
+<!-- Quickview Modal -->
+<div class="qvw" id="qvw" onclick="if(event.target===this)closeQuickview()">
+  <div class="qvb">
+    <button class="qvx" onclick="closeQuickview()">✕</button>
+    <div id="qvi"></div>
+    <div id="qvt"></div>
+  </div>
+</div>
+
+<!-- Modal Post-Compra -->
+<div class="qvw" id="postPurchaseModal" onclick="if(event.target===this)closePostPurchaseModal()">
+  <div class="post-review-box">
+    <button class="qvx" onclick="closePostPurchaseModal()">✕</button>
+    <div style="text-align:center; font-size:28px; margin-bottom:6px;">✨</div>
+    <h3>¡Gracias por tu pedido!</h3>
+    <p>Código de pedido: <b id="generatedOrderCode" style="color:var(--fg);"></b>. Cuéntanos tu experiencia con <b id="purchasedSummary" style="color:var(--fg);">tu compra</b> para publicarla.</p>
+    <form onsubmit="handlePostPurchaseReview(event)">
+      <input type="text" id="ppName" placeholder="Tu Nombre *" required>
+      <select id="ppRating" required>
+        <option value="5">★★★★★ (5/5 - ¡Excelente atención!)</option>
+        <option value="4">★★★★☆ (4/5 - Muy bueno)</option>
+        <option value="3">★★★☆☆ (3/5 - Bueno)</option>
+        <option value="2">★★☆☆☆ (2/5 - Regular)</option>
+        <option value="1">★☆☆☆☆ (1/5 - Malo)</option>
+      </select>
+      <textarea id="ppComment" placeholder="Escribe aquí tu opinión sobre el pedido o la atención... *" required></textarea>
+      <button type="submit" class="submit-review-btn">Publicar Opinión Verificada</button>
+    </form>
+  </div>
+</div>
+
+<!-- PANEL CHAT ASISTENTE IA -->
+<div class="ai-chat-box" id="aiChatBox">
+  <div class="ai-head">
+    <div class="ai-head-profile">
+      <img src="IA isira.jpg" alt="Asistente ISIRA" class="ai-head-avatar">
+      <div class="ai-head-info">
+        <b>✦ ISIRA AI</b>
+        <span class="ai-head-sub">Asesora Oficial • ISIRA Perú</span>
+      </div>
+    </div>
+    <button class="ai-close-btn" onclick="toggleAIChat()" aria-label="Cerrar chat">✕</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="ai-msg-row bot">
+      <img src="IA isira.jpg" alt="IA ISIRA" class="ai-mini-av">
+      <div class="msg-bot">¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedo charlar contigo sobre cualquier tema o ayudarte a elegir el perfume perfecto según tu estilo. ¿Cómo estás hoy?</div>
+    </div>
+  </div>
+  <div class="ai-quick">
+    <button onclick="sendQuickAI('Hola, ¿cómo estás?')">👋 Saludar</button>
+    <button onclick="sendQuickAI('Recomiéndame un perfume dulce y femenino')">✨ Perfume dulce</button>
+    <button onclick="sendQuickAI('¿Qué fragancias tienen disponibles ahora?')">🌸 Disponibles</button>
+    <button onclick="sendQuickAI('¿Qué medios de pago aceptan?')">💳 Pagos</button>
+  </div>
+  <form class="ai-input" onsubmit="handleAIChat(event)">
+    <input type="text" id="aiUserInput" placeholder="Cuéntame qué buscas o conversemos..." autocomplete="off">
+    <button type="submit" id="aiSendBtn">Enviar</button>
+  </form>
+</div>
+
+<!-- REDES SOCIALES + IA FLOTANTES -->
+<div class="floating-socials">
+  <button class="fs-icon ai" data-label="✦ Asesora ISIRA AI" onclick="toggleAIChat()" aria-label="Asistente Virtual ISIRA">
+    <img src="IA isira.jpg" alt="Asistente IA ISIRA">
+  </button>
+  <a class="fs-icon ig" data-label="Instagram @isiraoffical" href="https://www.instagram.com/isiraoffical/?hl=es" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+  </a>
+  <a class="fs-icon tk" data-label="TikTok @isira.official" href="https://www.tiktok.com/@isira.official?_r=1&_t=ZS-9A9iN6zh9tc&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf2IdiGocYajGF1oFTbfguV7s9NNIJDCBPw1s7FDeZjOm1VK7ZbRt75C8vvWw_aem_bF2fU6RdvUW1Uc_9ieoJgQ" target="_blank" aria-label="TikTok">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 15.68a6.34 6.34 0 0 0 6.27 6.32 6.32 6.32 0 0 0 6.27-6.32V10a8.27 8.27 0 0 0 4.18 1.13V7.67a4.93 4.93 0 0 1-2.13-.98z"/></svg>
+  </a>
+  <a class="fs-icon wa" data-label="WhatsApp Directo" href="#" onclick="openWhatsAppContact(event)" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+  </a>
+</div>
+
+<button class="admin-fab" id="adminFabBtn" onclick="openAdminPanel()">⚙️ Panel Cindy</button>
+
+<!-- MODAL LOGIN SECRETO -->
+<div class="adm-ov" id="adminLoginModal" onclick="if(event.target===this)closeAdminLogin()">
+  <div class="adm-login-box">
+    <button class="qvx" onclick="closeAdminLogin()">✕</button>
+    <div style="text-align:center; font-size:28px; margin-bottom:6px;">🔐</div>
+    <h3>Acceso Propietaria ISIRA</h3>
+    <p>Ingresa tus credenciales privadas para editar productos, precios e imágenes de la tienda.</p>
+    <form onsubmit="handleAdminLogin(event)">
+      <div class="adm-field">
+        <label>Usuario</label>
+        <input type="text" id="admUser" placeholder="Ingresa tu usuario" autocomplete="username" required>
+      </div>
+      <div class="adm-field">
+        <label>Contraseña</label>
+        <input type="password" id="admPass" placeholder="••••••••••••" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="adm-btn gold" style="width:100%; margin-top:6px;">Entrar al Panel</button>
+    </form>
+  </div>
+</div>
+
+<!-- PANEL ADMINISTRADOR COMPLETO -->
+<div class="adm-ov" id="adminPanelModal">
+  <div class="adm-panel">
+    <div class="adm-top">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h3>✦ Panel Editor ISIRA — Hola, Cindy</h3>
+        <span class="adm-status" id="cloudSyncBadge">🟡 Guardado Local</span>
+      </div>
+      <button onclick="closeAdminPanel()" style="color:#fff; font-size:22px; padding:4px 8px;">✕</button>
+    </div>
+
+    <div class="adm-tabs">
+      <button class="adm-tab on" onclick="switchAdminTab('tabAdd', this)">➕ Agregar Producto (Plantilla)</button>
+      <button class="adm-tab" onclick="switchAdminTab('tabCatalog', this)">📦 Editar / Borrar Productos</button>
+      <button class="adm-tab" onclick="switchAdminTab('tabSite', this)">🖼️ Imágenes y Textos Web</button>
+      <button class="adm-tab" onclick="switchAdminTab('tabCloud', this)">☁️ Nube Firebase y Respaldo</button>
+    </div>
+
+    <div class="adm-body">
+      <div class="adm-sec on" id="tabAdd">
+        <div class="adm-grid-2">
+          <div>
+            <h4 style="font: 500 20px 'Cormorant Garamond', Georgia, serif; margin-bottom:14px; color:var(--fg);" id="formProdHeading">Crear Nuevo Producto en el Catálogo</h4>
+            <input type="hidden" id="editProdId" value="">
+
+            <div class="adm-field">
+              <label>1. Foto del Producto</label>
+              <label class="file-upload-btn" style="margin-bottom:8px;">
+                📸 Seleccionar foto desde galería / cámara
+                <input type="file" accept="image/*" style="display:none;" onchange="handleProductPhotoUpload(event)">
+              </label>
+              <input type="text" id="prodImgInput" value="121313.jpg" placeholder="Ej. perfume1.jpeg o foto subida" oninput="updateTemplatePreview()">
+            </div>
+
+            <div class="adm-row-2">
+              <div class="adm-field">
+                <label>2. Categoría</label>
+                <select id="prodCatInput" onchange="updateTemplatePreview()">
+                  <option value="Perfumes">Perfumes</option>
+                  <option value="Sets de regalo">Sets de regalo</option>
+                  <option value="Tecnología">Tecnología</option>
+                </select>
+              </div>
+              <div class="adm-field">
+                <label>3. Etiqueta Superior</label>
+                <input type="text" id="prodTagInput" value="Nuevo" placeholder="Ej. Nuevo, Exclusivo, Popular" oninput="updateTemplatePreview()">
+              </div>
+            </div>
+
+            <div class="adm-field">
+              <label>4. Nombre del Producto *</label>
+              <input type="text" id="prodNameInput" placeholder="Ej. Isira Rose Velvet 100ml" oninput="updateTemplatePreview()">
+            </div>
+
+            <div class="adm-field">
+              <label>5. Precio Único (S/.) *</label>
+              <input type="number" step="0.10" id="prodPriceInput" value="59" oninput="updateTemplatePreview()">
+            </div>
+
+            <div class="adm-field">
+              <label>6. Descripción corta (Vista rápida)</label>
+              <textarea id="prodDescInput" rows="2" placeholder="Describe las notas o características del producto..."></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <button type="button" class="adm-btn gold" onclick="saveProductFromTemplate()" id="saveProdBtn">✨ Publicar en la Tienda</button>
+              <button type="button" class="adm-btn" onclick="resetProductTemplateForm()" id="cancelEditProdBtn" style="display:none;">Cancelar edición</button>
+            </div>
+          </div>
+
+          <div class="tpl-preview-wrap">
+            <div class="tpl-preview-title">👁️ Vista Previa de Plantilla</div>
+            <div class="tpl-card-demo" id="templatePreviewContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-sec" id="tabCatalog">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <h4 style="font: 500 20px 'Cormorant Garamond', Georgia, serif; color:var(--fg);">Productos Activos en Tienda (<span id="admProdCount">0</span>)</h4>
+          <button type="button" class="adm-btn sm" onclick="restoreDefaultCatalog()">↺ Restaurar catálogo original</button>
+        </div>
+        <div class="adm-prod-list" id="admProdList"></div>
+      </div>
+
+      <div class="adm-sec" id="tabSite">
+        <div class="adm-card-box">
+          <h4>1. Contacto WhatsApp</h4>
+          <div class="adm-field">
+            <label>Número de WhatsApp de Pedidos (con código 51)</label>
+            <input type="text" id="siteWaInput" placeholder="51908732482">
+          </div>
+        </div>
+
+        <div class="adm-card-box">
+          <h4>2. Logo Principal</h4>
+          <div class="img-mini-row">
+            <img id="admLogoPreview" src="isidora.jpg" alt="Logo">
+            <div style="flex:1;">
+              <label class="file-upload-btn">
+                📸 Cambiar foto del Logo ISIRA
+                <input type="file" accept="image/*" style="display:none;" onchange="handleSiteImageUpload(event, 'logo')">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-card-box">
+          <h4>3. Imágenes de las 3 Categorías</h4>
+          <div id="admCatImagesEditor"></div>
+        </div>
+
+        <div class="adm-card-box">
+          <h4>4. Banners Principales (Carrusel Hero)</h4>
+          <div id="admHeroSlidesEditor"></div>
+        </div>
+
+        <button type="button" class="adm-btn gold" style="width:100%;" onclick="saveSiteSettingsFromAdmin()">💾 Guardar Todos los Cambios de la Web</button>
+      </div>
+
+      <div class="adm-sec" id="tabCloud">
+        <div class="adm-card-box">
+          <h4>☁️ Sincronización en la Nube Firebase</h4>
+          <div class="adm-field">
+            <label>URL de Firebase Realtime Database</label>
+            <input type="url" id="firebaseUrlInput" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com">
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="adm-btn gold" onclick="saveAndSyncFirebase()">🔗 Conectar y Subir Cambios a la Nube</button>
+            <button type="button" class="adm-btn" onclick="pullFromFirebase(true)">🔄 Descargar datos de la Nube</button>
+          </div>
+        </div>
+
+        <div class="adm-card-box">
+          <h4>📥 Respaldo Directo del Archivo HTML</h4>
+          <button type="button" class="adm-btn" onclick="downloadUpdatedHTML()">⬇️ Descargar index.html actualizado</button>
+        </div>
+
+        <div style="text-align:right; margin-top:16px;">
+          <button type="button" class="adm-btn danger" onclick="logoutAdmin()">Cerrar sesión de Cindy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== CONFIGURACIÓN DE IA (MODELO GEMINI-3.5-FLASH-LITE) ===== */
+const GEMINI_API_KEY = "AQ.Ab8RN6J3rezNOeYlBt3KSEyiX44bevDBQfXn7gaIn5q1hc8vTw";
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+const AI_AVATAR_IMG = "IA isira.jpg";
+let aiChatHistory = [];
+
+/* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
+const ADMIN_CREDS = { user: "Cindy1", pass: "ingeneriademinas" };
+const STORE_DATA_KEY = "isiraStoreCMS_v5";
+const FIREBASE_URL_KEY = "isiraFirebaseUrl_v1";
+const ADMIN_SESSION_KEY = "isiraAdminLogged_v1";
+
+const DEFAULT_FIREBASE_URL = "https://isira-c75f3-default-rtdb.firebaseio.com";
+if (!localStorage.getItem(FIREBASE_URL_KEY) && DEFAULT_FIREBASE_URL) {
+  localStorage.setItem(FIREBASE_URL_KEY, DEFAULT_FIREBASE_URL);
+}
+
+const DEFAULT_CFG = {
+  currency: "PEN",
+  tasaUSD: 3.75,
+  whatsapp: "51908732482",
+  logoImg: "isidora.jpg"
+};
+let CFG = { ...DEFAULT_CFG };
+
+const CATEGORIES = ["Todos", "Perfumes"];
+
+const DEFAULT_CAT_CARDS = [
+  { name: "Perfumes", img: "alashombre.jpg" },
+  { name: "Sets de regalo", img: "4foto.jpg" },
+  { name: "Tecnología", img: "mujeralas.jpg" }
+];
+let CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
+
+const DEFAULT_HERO_SLIDES = [
+  {
+    title: "El Arte de la Fragancia",
+    desc: "Notas exclusivas creadas para perdurar y destacar tu presencia.",
+    btn: "Ver Colección",
+    cat: "Perfumes",
+    img: "victoria2.jpg"
+  },
+  {
+    title: "Esencias que Perduran",
+    desc: "Acordes florales, vainilla negra y ámbar seleccionados para dejar huella.",
+    btn: "Explorar Aromas",
+    cat: "Perfumes",
+    img: "victoriasecret.jpg"
+  },
+  {
+    title: "Distinción y Presencia",
+    desc: "Fragancias de autor diseñadas para acompañarte de día y de noche.",
+    btn: "Descubrir Catálogo",
+    cat: "Todos",
+    img: "vicotir4.jpg"
+  }
+];
+let HERO_SLIDES = JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES));
+
+const PRIME_OVERLAY_SVG = `
+<svg class="gift-overlay-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <rect x="28" y="28" width="544" height="744" rx="28" fill="none" stroke="#00a8e1" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="300" y="130" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="20" letter-spacing="8">ISIRA GIFT CARD</text>
+  <text x="300" y="340" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="68" letter-spacing="-1">prime</text>
+  <text x="300" y="405" text-anchor="middle" fill="#00a8e1" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="52" letter-spacing="2">video</text>
+  <path d="M195 438 Q300 488 405 438" fill="none" stroke="#00a8e1" stroke-width="7" stroke-linecap="round"/>
+  <path d="M392 428 L412 436 L399 453" fill="none" stroke="#00a8e1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="135" y="535" width="330" height="52" rx="26" fill="#00a8e1" fill-opacity="0.22" stroke="#00a8e1" stroke-width="1.5"/>
+  <text x="300" y="568" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="3">POR UN MES</text>
+  <text x="300" y="665" text-anchor="middle" fill="#e2eff8" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">FULL HD • ENTREGA INMEDIATA</text>
+</svg>`;
+
+const DISNEY_OVERLAY_SVG = `
+<svg class="gift-overlay-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <rect x="28" y="28" width="544" height="744" rx="28" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="300" y="130" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="20" letter-spacing="8">ISIRA GIFT CARD</text>
+  <path d="M150 295 Q300 205 450 295" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <text x="285" y="385" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="76">Disney</text>
+  <text x="448" y="378" text-anchor="middle" fill="#38bdf8" font-family="Arial, sans-serif" font-weight="800" font-size="74">+</text>
+  <rect x="135" y="535" width="330" height="52" rx="26" fill="#38bdf8" fill-opacity="0.22" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="300" y="568" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="3">POR UN MES</text>
+  <text x="300" y="665" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">4K UHD • ENTREGA INMEDIATA</text>
+</svg>`;
+
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: "Isira Elixir Noir 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "prodcuto1.jpeg", desc: "Una fragancia oriental con notas de vainilla negra y jazmín silvestre." },
+  { id: 2, name: "Velvet Rose EDP 50ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", soldOut: false, img: "producto2.jpeg", desc: "Rosas frescas combinadas con un toque dulce de pimienta rosa." },
+  { id: 3, name: "Smartwatch Elite Serie", cat: "Tecnología", price: 59, oldPrice: 0, tag: "Exclusivo", soldOut: false, img: "producto3.jpeg", desc: "Diseño elegante con monitor de salud y sincronización total." },
+  { id: 4, name: "Auriculares SoundPro", cat: "Tecnología", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "producto4.jpeg", desc: "Cancelación de ruido activa con sonido envolvente premium." },
+  { id: 5, name: "Isira Golden Whisper 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "asasasasteamo.jpeg", desc: "Aroma cálido y envolvente con destellos de ámbar y flor de azahar." },
+  { id: 6, name: "Victoria Shimmer Mist 250ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Top Ventas", soldOut: false, img: "oñooas.jpeg", desc: "Bruma corporal perfumada con sutiles destellos luminosos y notas florales." },
+  { id: 7, name: "Isira Silk Bloom EDP 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Exclusivo", soldOut: false, img: "cak.jpeg", desc: "Pétalos de peonía blanca fusionados con almizcle suave y madera de sándalo." },
+  { id: 8, name: "Midnight Oud Reserve 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Edición Limitada", soldOut: false, img: "ptotio.jpeg", desc: "Esencia intensa y seductora de madera de oud, especias dulces y vainilla." },
+  { id: 9, name: "Isira Pure Essence EDP 75ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", soldOut: false, img: "perfume.jpeg", desc: "Frescura sofisticada con notas cítricas, lirio del valle y toque amaderado." },
+  { id: 10, name: "Rose Gold Couture 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Recomendado", soldOut: false, img: "perfume3.jpeg", desc: "Elegancia femenina con acordes de frambuesa, rosa damascena y praliné." },
+  { id: 11, name: "Isira Crystal Aura 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "perfume1.jpeg", desc: "Fragancia luminosa y duradera con notas de pera dulce, jazmín y ámbar blanco." },
+  { id: 12, name: "PRIME VIDEO POR UN MES", cat: "Sets de regalo", price: 59, oldPrice: 0, tag: "Regalo Digital", soldOut: false, img: "oñeto.jpg", overlayType: "prime", desc: "Acceso completo por 30 días a películas, series exclusivas y estrenos en alta definición. Entrega inmediata al finalizar tu compra." },
+  { id: 13, name: "DISNEY PLUS POR UN MES", cat: "Sets de regalo", price: 59, oldPrice: 0, tag: "Regalo Digital", soldOut: false, img: "peneto.jpg", overlayType: "disney", desc: "Disfruta 30 días de Disney, Pixar, Marvel, Star Wars y National Geographic en máxima calidad. Entrega rápida tras confirmar pedido." },
+  { id: 14, name: "Isira Velvet Night 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "121313.jpg", desc: "Nueva edición exclusiva ISIRA con estela sofisticada, cálida y de larga duración." }
+];
+
+let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+
+function formatPrice(penAmount) {
+  const val = Number(penAmount) || 0;
+  if (CFG.currency === "USD") {
+    return `$ ${(val / CFG.tasaUSD).toFixed(2)}`;
+  }
+  return `S/. ${val.toFixed(2)}`;
+}
+
+const REVIEWS_STORAGE_KEY = "isiraReviewsVerified_v1";
+const CART_STORAGE_KEY = "isiraCart_v1";
+const FAV_STORAGE_KEY = "isiraFavs_v1";
+
+let reviewsData = [];
+let lastPurchasedProducts = "";
+let currentCategory = "Todos";
+let cartState = [];
+let favState = [];
+let heroIndex = 0;
+let showingOnlyFavs = false;
+let isSyncingCloud = false;
+
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('gestureend', e => e.preventDefault());
+
+document.addEventListener("DOMContentLoaded", async () => {
+  localStorage.removeItem("isiraReviews");
+  localStorage.removeItem("isiraStoreCMS_v2");
+  localStorage.removeItem("isiraStoreCMS_v3");
+  localStorage.removeItem("isiraStoreCMS_v4");
+
+  loadStoreCMSFromLocal();
+
+  try {
+    cartState = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    favState = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
+  } catch (e) {
+    cartState = [];
+    favState = [];
+  }
+
+  applySiteVisualSettings();
+  renderNav();
+  renderFilterPills();
+  renderCategories();
+  renderHero();
+  render();
+  updateCartUI();
+  loadReviews();
+  setInterval(nextHero, 6000);
+
+  if (localStorage.getItem(FIREBASE_URL_KEY)) {
+    await pullFromFirebase(false);
+    setInterval(() => {
+      if (!isSyncingCloud) pullFromFirebase(false);
+    }, 12000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !isSyncingCloud) pullFromFirebase(false);
+    });
+  }
+
+  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
+    document.getElementById("adminFabBtn").classList.add("show");
+  }
+  if (localStorage.getItem('isiraDarkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+    updateMoonIcon(true);
+  }
+});
+
+function persistState() {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartState));
+  localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favState));
+}
+
+function openAccountOrAdmin() {
+  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
+    openAdminPanel();
+  } else {
+    document.getElementById("adminLoginModal").classList.add("on");
+    setTimeout(() => document.getElementById("admUser").focus(), 100);
+  }
+}
+
+/* =========================================================================
+   GESTO DE 6 TOQUES PARA MARCAR / DESMARCAR AGOTADO
+   ========================================================================= */
+const productTapTracker = {};
+
+function handleProductTap(e, id, allowQuickview = true) {
+  if (e) {
+    e.stopPropagation();
+    if (e.target.closest(".heart") || e.target.closest(".add")) return;
+  }
+
+  const now = Date.now();
+  let tracker = productTapTracker[id];
+
+  if (!tracker || (now - tracker.lastTap > 3000)) {
+    tracker = { count: 0, lastTap: now, qvTimer: null };
+    productTapTracker[id] = tracker;
+  }
+
+  tracker.count += 1;
+  tracker.lastTap = now;
+
+  if (tracker.qvTimer) {
+    clearTimeout(tracker.qvTimer);
+    tracker.qvTimer = null;
+  }
+
+  if (tracker.count >= 6) {
+    tracker.count = 0;
+    toggleProductSoldOut(id);
+    return;
+  }
+
+  if (allowQuickview && tracker.count === 1) {
+    tracker.qvTimer = setTimeout(() => {
+      if (productTapTracker[id] && productTapTracker[id].count === 1) {
+        productTapTracker[id].count = 0;
+        const p = PRODUCTS.find(item => item.id === id);
+        if (p && !p.soldOut) {
+          openQuickview(id);
+        }
+      }
+    }, 280);
+  }
+}
+
+async function toggleProductSoldOut(id) {
+  isSyncingCloud = true;
+  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
+
+  try {
+    if (fbUrl) {
+      try {
+        const res = await fetch(`${fbUrl}/isiraStore.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (remoteData && Array.isArray(remoteData.products) && remoteData.products.length > 0) {
+            PRODUCTS = remoteData.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
+            if (remoteData.cfg) CFG = { ...DEFAULT_CFG, ...remoteData.cfg, currency: CFG.currency };
+            if (Array.isArray(remoteData.catCards)) CAT_CARDS = remoteData.catCards;
+            if (Array.isArray(remoteData.heroSlides)) HERO_SLIDES = remoteData.heroSlides;
+          }
+        }
+      } catch (err) {
+        console.warn("No se pudo leer estado previo:", err);
+      }
+    }
+
+    const idx = PRODUCTS.findIndex(p => p.id === id);
+    if (idx === -1) return;
+
+    PRODUCTS[idx].soldOut = !Boolean(PRODUCTS[idx].soldOut);
+    const isSoldOut = PRODUCTS[idx].soldOut;
+    const prodName = PRODUCTS[idx].name;
+
+    if (isSoldOut) {
+      cartState = cartState.filter(item => item.id !== id);
+      persistState();
+    }
+
+    const synced = await saveStoreCMS(false);
+    if (document.getElementById("adminPanelModal").classList.contains("on")) {
+      renderAdminCatalogList();
+    }
+
+    if (synced) {
+      showToast(isSoldOut
+        ? `🌐 "${prodName}" marcado AGOTADO para todos`
+        : `🌐 "${prodName}" DISPONIBLE nuevamente para todos`);
+    } else {
+      showToast(isSoldOut
+        ? `🚫 "${prodName}" marcado AGOTADO (guardado local)`
+        : `✓ "${prodName}" DISPONIBLE nuevamente`);
+    }
+  } finally {
+    isSyncingCloud = false;
+  }
+}
+
+/* =========================================================================
+   MOTOR CMS & SINCRONIZACIÓN GLOBAL
+   ========================================================================= */
+function loadStoreCMSFromLocal() {
+  try {
+    const raw = localStorage.getItem(STORE_DATA_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
+    if (Array.isArray(data.products) && data.products.length > 0) {
+      PRODUCTS = data.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
+    }
+    if (Array.isArray(data.catCards) && data.catCards.length === 3) CAT_CARDS = data.catCards;
+    if (Array.isArray(data.heroSlides) && data.heroSlides.length > 0) HERO_SLIDES = data.heroSlides;
+  } catch (err) {
+    console.warn("Error leyendo configuración local:", err);
+  }
+}
+
+async function saveStoreCMS(showNotice = true) {
+  const cleanProducts = PRODUCTS.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
+  PRODUCTS = cleanProducts;
+
+  const payload = {
+    cfg: { whatsapp: CFG.whatsapp, logoImg: CFG.logoImg },
+    products: cleanProducts,
+    catCards: CAT_CARDS,
+    heroSlides: HERO_SLIDES,
+    updatedAt: Date.now()
+  };
+
+  try {
+    localStorage.setItem(STORE_DATA_KEY, JSON.stringify(payload));
+  } catch (e) {
+    showToast("Aviso: Imagen muy pesada para memoria local");
+  }
+
+  applySiteVisualSettings();
+  renderCategories();
+  renderHero();
+  render();
+  updateCartUI();
+
+  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
+  if (fbUrl) {
+    try {
+      const res = await fetch(`${fbUrl}/isiraStore.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        updateCloudBadge(true);
+        if (showNotice) showToast("✓ Guardado y sincronizado para todos");
+        return true;
+      }
+    } catch (err) {
+      updateCloudBadge(false);
+    }
+  }
+  if (showNotice) showToast("✓ Cambios guardados en la tienda");
+  return false;
+}
+
+async function pullFromFirebase(manual = false) {
+  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
+  if (!fbUrl) {
+    if (manual) showToast("Primero pega tu URL de Firebase");
+    return;
+  }
+  try {
+    const res = await fetch(`${fbUrl}/isiraStore.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Error HTTP");
+    const data = await res.json();
+    if (data && Array.isArray(data.products) && data.products.length > 0) {
+      if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
+      PRODUCTS = data.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
+      if (Array.isArray(data.catCards)) CAT_CARDS = data.catCards;
+      if (Array.isArray(data.heroSlides)) HERO_SLIDES = data.heroSlides;
+      localStorage.setItem(STORE_DATA_KEY, JSON.stringify({ ...data, products: PRODUCTS }));
+
+      const soldOutIds = new Set(PRODUCTS.filter(p => p.soldOut).map(p => p.id));
+      const beforeLen = cartState.length;
+      cartState = cartState.filter(item => !soldOutIds.has(item.id));
+      if (cartState.length !== beforeLen) persistState();
+
+      applySiteVisualSettings();
+      renderCategories();
+      renderHero();
+      render();
+      updateCartUI();
+      updateCloudBadge(true);
+      if (manual) showToast("✓ Tienda actualizada desde la nube");
+    } else if (manual) {
+      showToast("Nube conectada (aún sin datos previos)");
+      updateCloudBadge(true);
+    }
+  } catch (err) {
+    updateCloudBadge(false);
+    if (manual) showToast("No se pudo conectar con esa URL de Firebase");
+  }
+}
+
+function updateCloudBadge(connected) {
+  const badge = document.getElementById("cloudSyncBadge");
+  if (!badge) return;
+  if (connected) {
+    badge.innerText = "🟢 Nube Firebase Activa";
+    badge.style.background = "rgba(255, 255, 255, 0.22)";
+  } else {
+    badge.innerText = "🟡 Guardado Local";
+    badge.style.background = "rgba(255,255,255,0.12)";
+  }
+}
+
+function applySiteVisualSettings() {
+  const logoEl = document.getElementById("headerLogoImg");
+  if (logoEl && CFG.logoImg) logoEl.src = CFG.logoImg;
+}
+
+/* =========================================================================
+   ACCESO SECRETO (5 TOQUES EN EL LOGO ISIRA -> USUARIO CINDY1)
+   ========================================================================= */
+let brandTapCount = 0;
+let brandTapTimer = null;
+
+function handleBrandTap(e) {
+  e.preventDefault();
+  brandTapCount++;
+  clearTimeout(brandTapTimer);
+  brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2200);
+
+  if (brandTapCount >= 5) {
+    brandTapCount = 0;
+    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
+      openAdminPanel();
+    } else {
+      document.getElementById("adminLoginModal").classList.add("on");
+      setTimeout(() => document.getElementById("admUser").focus(), 100);
+    }
+    return;
+  }
+  filterCat("Todos");
+}
+
+function closeAdminLogin() { document.getElementById("adminLoginModal").classList.remove("on"); }
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const u = document.getElementById("admUser").value.trim();
+  const p = document.getElementById("admPass").value.trim();
+
+  if (u === ADMIN_CREDS.user && p === ADMIN_CREDS.pass) {
+    sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+    closeAdminLogin();
+    document.getElementById("adminFabBtn").classList.add("show");
+    openAdminPanel();
+    showToast("¡Bienvenida, Cindy! Modo Editor activado");
+  } else {
+    showToast("Usuario o contraseña incorrectos");
+  }
+}
+
+function logoutAdmin() {
+  sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  document.getElementById("adminFabBtn").classList.remove("show");
+  closeAdminPanel();
+  showToast("Sesión de editor cerrada");
+}
+
+function openAdminPanel() {
+  document.getElementById("adminPanelModal").classList.add("on");
+  updateTemplatePreview();
+  renderAdminCatalogList();
+  populateSiteSettingsEditor();
+  const fbUrl = localStorage.getItem(FIREBASE_URL_KEY) || "";
+  document.getElementById("firebaseUrlInput").value = fbUrl;
+  updateCloudBadge(Boolean(fbUrl));
+}
+
+function closeAdminPanel() { document.getElementById("adminPanelModal").classList.remove("on"); }
+
+function switchAdminTab(tabId, btn) {
+  document.querySelectorAll(".adm-sec").forEach(s => s.classList.remove("on"));
+  document.querySelectorAll(".adm-tab").forEach(t => t.classList.remove("on"));
+  document.getElementById(tabId).classList.add("on");
+  btn.classList.add("on");
+}
+
+function compressImageFile(file, maxWidth = 720, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleProductPhotoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  showToast("Procesando imagen...");
+  try {
+    const compressedDataUrl = await compressImageFile(file, 720, 0.82);
+    document.getElementById("prodImgInput").value = compressedDataUrl;
+    updateTemplatePreview();
+    showToast("✓ Foto cargada en la plantilla");
+  } catch (err) {
+    showToast("Error al procesar la foto");
+  }
+}
+
+function buildProductCardHTML(p, isPreview = false) {
+  const isSoldOut = Boolean(p.soldOut);
+  return `
+    <div class="p ${isSoldOut ? 'sold-out' : ''}" ${isPreview ? '' : `onclick="handleProductTap(event, ${p.id}, false)"`}>
+      <div>
+        <div class="tags-wrap">
+          ${isSoldOut ? `<span class="tag tag-sold">Agotado</span>` : (p.tag ? `<span class="tag">${escapeHTML(p.tag)}</span>` : '')}
+        </div>
+        <button class="heart ${!isPreview && favState.includes(p.id) ? 'on' : ''}" ${isPreview ? '' : `onclick="event.stopPropagation(); toggleFav(${p.id})"`} aria-label="Guardar en favoritos">♥</button>
+        <div class="ph" ${isPreview ? '' : `onclick="handleProductTap(event, ${p.id}, true)"`}>
+          ${getProductVisualHTML(p, false)}
+          ${isSoldOut ? `<div class="sold-out-overlay"><span class="sold-out-badge">Agotado</span></div>` : ''}
+        </div>
+        <span class="p-cat">${escapeHTML(p.cat)}</span>
+        <h3>${escapeHTML(p.name || "Nombre del Producto")}</h3>
+      </div>
+      <div>
+        <div class="pr">${formatPrice(p.price)}</div>
+        ${isSoldOut
+          ? `<button class="add sold-out-btn" disabled onclick="event.stopPropagation()">Agotado</button>`
+          : `<button class="add" ${isPreview ? '' : `onclick="event.stopPropagation(); addToCart(${p.id})"`}>Agregar</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function updateTemplatePreview() {
+  const demoProduct = {
+    id: 9999,
+    name: document.getElementById("prodNameInput").value.trim() || "Nuevo Perfume ISIRA",
+    cat: document.getElementById("prodCatInput").value || "Perfumes",
+    price: parseFloat(document.getElementById("prodPriceInput").value) || 59,
+    oldPrice: 0,
+    tag: document.getElementById("prodTagInput").value.trim(),
+    soldOut: false,
+    img: document.getElementById("prodImgInput").value.trim() || "121313.jpg"
+  };
+  document.getElementById("templatePreviewContainer").innerHTML = buildProductCardHTML(demoProduct, true);
+}
+
+async function saveProductFromTemplate() {
+  const editId = parseInt(document.getElementById("editProdId").value);
+  const name = document.getElementById("prodNameInput").value.trim();
+  const cat = document.getElementById("prodCatInput").value;
+  const price = parseFloat(document.getElementById("prodPriceInput").value) || 59;
+  const tag = document.getElementById("prodTagInput").value.trim();
+  const img = document.getElementById("prodImgInput").value.trim() || "121313.jpg";
+  const desc = document.getElementById("prodDescInput").value.trim() || "Producto exclusivo de la colección ISIRA.";
+
+  if (!name || isNaN(price) || price <= 0) {
+    showToast("Escribe el nombre y un precio válido");
+    return;
+  }
+
+  if (editId) {
+    const idx = PRODUCTS.findIndex(p => p.id === editId);
+    if (idx !== -1) {
+      PRODUCTS[idx] = { ...PRODUCTS[idx], name, cat, price, oldPrice: 0, tag, img, desc };
+    }
+  } else {
+    const maxId = PRODUCTS.reduce((max, p) => Math.max(max, p.id), 0);
+    PRODUCTS.unshift({ id: maxId + 1, name, cat, price, oldPrice: 0, tag, soldOut: false, img, desc });
+  }
+
+  await saveStoreCMS(true);
+  resetProductTemplateForm();
+  renderAdminCatalogList();
+}
+
+function resetProductTemplateForm() {
+  document.getElementById("editProdId").value = "";
+  document.getElementById("formProdHeading").innerText = "Crear Nuevo Producto en el Catálogo";
+  document.getElementById("saveProdBtn").innerText = "✨ Publicar en la Tienda";
+  document.getElementById("cancelEditProdBtn").style.display = "none";
+  document.getElementById("prodNameInput").value = "";
+  document.getElementById("prodCatInput").value = "Perfumes";
+  document.getElementById("prodTagInput").value = "Nuevo";
+  document.getElementById("prodPriceInput").value = "59";
+  document.getElementById("prodImgInput").value = "121313.jpg";
+  document.getElementById("prodDescInput").value = "";
+  updateTemplatePreview();
+}
+
+function renderAdminCatalogList() {
+  document.getElementById("admProdCount").innerText = PRODUCTS.length;
+  const listEl = document.getElementById("admProdList");
+  listEl.innerHTML = PRODUCTS.map(p => `
+    <div class="adm-prod-item">
+      <img src="${p.img}" alt="${escapeHTML(p.name)}" style="${p.soldOut ? 'filter:grayscale(35%) brightness(0.95); opacity:0.84;' : ''}">
+      <div style="min-width:0;">
+        <div style="font-size:10px; text-transform:uppercase; color:var(--mut); font-weight:700;">${escapeHTML(p.cat)} ${p.soldOut ? '• <span style="color:#ef4444;">AGOTADO</span>' : (p.tag ? `• ${escapeHTML(p.tag)}` : '')}</div>
+        <div style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(p.name)}</div>
+        <div style="color:var(--fg); font-weight:700; font-size:13px;">S/. ${Number(p.price).toFixed(2)}</div>
+      </div>
+      <div class="adm-prod-actions">
+        <button type="button" class="adm-btn sm gold" onclick="loadProductIntoTemplate(${p.id})">✏️ Editar</button>
+        <button type="button" class="adm-btn danger" onclick="deleteProductAdmin(${p.id})">🗑️ Borrar</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function loadProductIntoTemplate(id) {
+  const p = PRODUCTS.find(item => item.id === id);
+  if (!p) return;
+  document.getElementById("editProdId").value = p.id;
+  document.getElementById("formProdHeading").innerText = `Editando: ${p.name}`;
+  document.getElementById("saveProdBtn").innerText = "💾 Guardar Cambios del Producto";
+  document.getElementById("cancelEditProdBtn").style.display = "inline-flex";
+
+  document.getElementById("prodNameInput").value = p.name;
+  document.getElementById("prodCatInput").value = p.cat;
+  document.getElementById("prodTagInput").value = p.tag || "";
+  document.getElementById("prodPriceInput").value = p.price;
+  document.getElementById("prodImgInput").value = p.img;
+  document.getElementById("prodDescInput").value = p.desc || "";
+
+  updateTemplatePreview();
+  const firstTabBtn = document.querySelector(".adm-tabs .adm-tab");
+  switchAdminTab("tabAdd", firstTabBtn);
+}
+
+async function deleteProductAdmin(id) {
+  if (!confirm("¿Segura que quieres eliminar este producto de la tienda?")) return;
+  PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+  await saveStoreCMS(true);
+  renderAdminCatalogList();
+}
+
+async function restoreDefaultCatalog() {
+  if (!confirm("¿Restaurar todos los productos y precios originales de fábrica?")) return;
+  PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  await saveStoreCMS(true);
+  renderAdminCatalogList();
+}
+
+function populateSiteSettingsEditor() {
+  document.getElementById("siteWaInput").value = CFG.whatsapp;
+  document.getElementById("admLogoPreview").src = CFG.logoImg;
+
+  const catEd = document.getElementById("admCatImagesEditor");
+  catEd.innerHTML = CAT_CARDS.map((c, idx) => `
+    <div class="img-mini-row">
+      <img id="admCatPrev_${idx}" src="${c.img}" alt="${escapeHTML(c.name)}">
+      <div style="flex:1;">
+        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Categoría: ${escapeHTML(c.name)}</div>
+        <label class="file-upload-btn" style="padding:7px 10px; font-size:11px;">
+          📸 Cambiar foto de ${escapeHTML(c.name)}
+          <input type="file" accept="image/*" style="display:none;" onchange="handleCatImageUpload(event, ${idx})">
+        </label>
+      </div>
+    </div>
+  `).join("");
+
+  const heroEd = document.getElementById("admHeroSlidesEditor");
+  heroEd.innerHTML = HERO_SLIDES.map((s, idx) => `
+    <div style="border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px; background:var(--bg);">
+      <div style="font-size:12px; font-weight:700; color:var(--fg); margin-bottom:8px;">Banner #${idx + 1} (${escapeHTML(s.cat)})</div>
+      <div class="img-mini-row">
+        <img id="admHeroPrev_${idx}" src="${s.img}" alt="Banner ${idx + 1}">
+        <div style="flex:1;">
+          <label class="file-upload-btn" style="padding:7px 10px; font-size:11px;">
+            📸 Cambiar foto del Banner #${idx + 1}
+            <input type="file" accept="image/*" style="display:none;" onchange="handleHeroImageUpload(event, ${idx})">
+          </label>
+        </div>
+      </div>
+      <div class="adm-row-2">
+        <div class="adm-field"><label>Título</label><input type="text" id="admHeroTitle_${idx}" value="${escapeHTML(s.title)}"></div>
+        <div class="adm-field"><label>Texto del Botón</label><input type="text" id="admHeroBtn_${idx}" value="${escapeHTML(s.btn)}"></div>
+      </div>
+      <div class="adm-field" style="margin-bottom:0;"><label>Descripción</label><input type="text" id="admHeroDesc_${idx}" value="${escapeHTML(s.desc)}"></div>
+    </div>
+  `).join("");
+}
+
+async function handleSiteImageUpload(e, target) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const dataUrl = await compressImageFile(file, 720, 0.82);
+  if (target === "logo") {
+    CFG.logoImg = dataUrl;
+    document.getElementById("admLogoPreview").src = dataUrl;
+  }
+  showToast("Imagen lista (presiona Guardar abajo)");
+}
+
+async function handleCatImageUpload(e, idx) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const dataUrl = await compressImageFile(file, 640, 0.82);
+  CAT_CARDS[idx].img = dataUrl;
+  document.getElementById(`admCatPrev_${idx}`).src = dataUrl;
+  showToast("Foto de categoría lista");
+}
+
+async function handleHeroImageUpload(e, idx) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const dataUrl = await compressImageFile(file, 720, 0.82);
+  HERO_SLIDES[idx].img = dataUrl;
+  document.getElementById(`admHeroPrev_${idx}`).src = dataUrl;
+  showToast(`Foto de Banner #${idx + 1} lista`);
+}
+
+async function saveSiteSettingsFromAdmin() {
+  CFG.whatsapp = document.getElementById("siteWaInput").value.trim() || DEFAULT_CFG.whatsapp;
+  HERO_SLIDES.forEach((s, idx) => {
+    s.title = document.getElementById(`admHeroTitle_${idx}`).value.trim() || s.title;
+    s.btn = document.getElementById(`admHeroBtn_${idx}`).value.trim() || s.btn;
+    s.desc = document.getElementById(`admHeroDesc_${idx}`).value.trim() || s.desc;
+  });
+  await saveStoreCMS(true);
+}
+
+async function saveAndSyncFirebase() {
+  const url = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
+  if (!url || !url.startsWith("https://")) {
+    showToast("Ingresa una URL válida de Firebase (https://...)");
+    return;
+  }
+  localStorage.setItem(FIREBASE_URL_KEY, url);
+  await saveStoreCMS(true);
+}
+
+function downloadUpdatedHTML() {
+  const docClone = document.documentElement.cloneNode(true);
+  docClone.querySelectorAll(".adm-ov, .ov, .qvw, .ai-chat-box").forEach(el => el.classList.remove("on", "show"));
+  const fab = docClone.querySelector("#adminFabBtn");
+  if (fab) fab.classList.remove("show");
+  const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
+  const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("✓ Archivo index.html descargado");
+}
+
+function toggleCurrency() {
+  CFG.currency = CFG.currency === "PEN" ? "USD" : "PEN";
+  document.getElementById("currencyBtn").innerText = CFG.currency === "PEN" ? "S/. PEN" : "$ USD";
+  render();
+  updateCartUI();
+  showToast(`Moneda cambiada a ${CFG.currency === "PEN" ? "Soles (S/.)" : "Dólares ($)"}`);
+}
+
+/* =========================================================================
+   ASISTENTE VIRTUAL ISIRA AI (CONECTADO A GEMINI-3.5-FLASH-LITE)
+   ========================================================================= */
+function toggleAIChat() {
+  const box = document.getElementById("aiChatBox");
+  box.classList.toggle("on");
+  if (box.classList.contains("on")) {
+    setTimeout(() => document.getElementById("aiUserInput").focus(), 120);
+  }
+}
+
+function sendQuickAI(text) {
+  document.getElementById("aiUserInput").value = text;
+  handleAIChat(new Event("submit"));
+}
+
+function formatAIText(raw) {
+  let safe = escapeHTML(raw);
+  safe = safe.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+  safe = safe.replace(/\n/g, '<br>');
+  return safe;
+}
+
+function buildIsiraSystemPrompt() {
+  const catalogSummary = PRODUCTS.map(p => {
+    const status = p.soldOut ? "AGOTADO" : `DISPONIBLE a ${formatPrice(p.price)}`;
+    return `- ${p.name} [${p.cat}] (${status}): ${p.desc || ""}`;
+  }).join("\n");
+
+  return `Eres ISIRA AI, una inteligencia artificial impulsada por Google Gemini que trabaja como asesora comercial y anfitriona oficial de ISIRA Perú.
+1. Eres 100% libre y conversacional como Gemini: si te preguntan qué IA eres, responde con naturalidad que eres ISIRA AI impulsada por tecnología Gemini de Google. Si te hablan de cualquier tema general, la vida, ideas, consejos o saludos, conversa de forma inteligente, cercana, fluida y natural.
+2. Cuando te pregunten por perfumes, regalos o compras en ISIRA Perú, asesora con los precios y productos exactos del catálogo.
+
+CATÁLOGO ACTUAL DE ISIRA PERÚ:
+${catalogSummary}
+
+Datos de tienda:
+- Pagos: Yape, Plin, transferencia BCP/Interbank y contra entrega en Lima.
+- Envíos: Lima y todo el Perú.`;
+}
+
+async function callGeminiWithFallback(contentsPayload, systemText) {
+  let lastErr = null;
+  for (const modelName of GEMINI_MODELS) {
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents: contentsPayload,
+          generationConfig: { temperature: 0.9, maxOutputTokens: 600 }
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error?.message || `HTTP ${response.status}`);
+      }
+      const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (rawReply) return rawReply;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("No se pudo obtener respuesta de Gemini");
+}
+
+async function handleAIChat(e) {
+  e.preventDefault();
+  const input = document.getElementById("aiUserInput");
+  const sendBtn = document.getElementById("aiSendBtn");
+  const text = input.value.trim();
+  if (!text) return;
+
+  const msgs = document.getElementById("aiMsgs");
+  msgs.innerHTML += `
+    <div class="ai-msg-row usr">
+      <div class="msg-usr">${escapeHTML(text)}</div>
+    </div>
+  `;
+  input.value = "";
+  msgs.scrollTop = msgs.scrollHeight;
+
+  const typingId = "aiTyping_" + Date.now();
+  msgs.innerHTML += `
+    <div class="ai-msg-row bot" id="${typingId}">
+      <img src="${AI_AVATAR_IMG}" alt="IA ISIRA" class="ai-mini-av">
+      <div class="msg-bot ai-typing">Escribiendo...</div>
+    </div>
+  `;
+  msgs.scrollTop = msgs.scrollHeight;
+  sendBtn.disabled = true;
+
+  aiChatHistory.push({ role: "user", parts: [{ text }] });
+  if (aiChatHistory.length > 16) aiChatHistory = aiChatHistory.slice(-16);
+
+  let replyHTML = "";
+
+  try {
+    const rawReply = await callGeminiWithFallback(aiChatHistory, buildIsiraSystemPrompt());
+    aiChatHistory.push({ role: "model", parts: [{ text: rawReply }] });
+    replyHTML = formatAIText(rawReply);
+  } catch (err) {
+    replyHTML = `Tuve un pequeño inconveniente de conexión (${escapeHTML(err.message)}), pero dime qué perfume o producto de <b>ISIRA Perú</b> buscas y te ayudo al instante ✨.`;
+  } finally {
+    const typingEl = document.getElementById(typingId);
+    if (typingEl) typingEl.remove();
+
+    msgs.innerHTML += `
+      <div class="ai-msg-row bot">
+        <img src="${AI_AVATAR_IMG}" alt="IA ISIRA" class="ai-mini-av">
+        <div class="msg-bot">${replyHTML}</div>
+      </div>
+    `;
+    msgs.scrollTop = msgs.scrollHeight;
+    sendBtn.disabled = false;
+  }
+}
+
+/* ===== GESTIÓN DE OPINIONES REALES ===== */
+function loadReviews() {
+  const saved = localStorage.getItem(REVIEWS_STORAGE_KEY);
+  if (saved) {
+    try { reviewsData = JSON.parse(saved); } catch(e) { reviewsData = []; }
+  } else {
+    reviewsData = [];
+  }
+  renderReviews();
+}
+
+function renderReviews() {
+  const grid = document.getElementById("reviewsGrid");
+  if (reviewsData.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 34px 20px; border: 1px dashed var(--line); border-radius: 16px; color:var(--mut); font-size:13px;">Aún no hay opiniones registradas. ¡Completa tu compra o sé el primero en compartir tu experiencia!</div>`;
+    return;
+  }
+  grid.innerHTML = reviewsData.map(r => {
+    const stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+    return `
+      <div class="review-card">
+        <div>
+          <div class="review-header">
+            <span class="review-author">
+              ${escapeHTML(r.name)}
+              ${r.verified ? `<span class="verified-badge">✓ Compra Verificada</span>` : ''}
+            </span>
+            <span class="review-stars">${stars}</span>
+          </div>
+          ${r.product ? `<div class="review-product">Compró: ${escapeHTML(r.product)}</div>` : ''}
+          <p class="review-text">"${escapeHTML(r.comment)}"</p>
+        </div>
+        <span class="review-date">${escapeHTML(r.date)}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+function saveNewReview({ name, rating, comment, product = "", verified = false }) {
+  const now = new Date();
+  const formattedDate = now.toLocaleDateString("es-PE", { day: "2-digit", month: "short", year: "numeric" });
+  reviewsData.unshift({ name, rating, comment, product, verified, date: formattedDate });
+  localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviewsData));
+  renderReviews();
+}
+
+function handleReviewSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById("reviewName").value.trim();
+  const rating = parseInt(document.getElementById("reviewRating").value);
+  const comment = document.getElementById("reviewComment").value.trim();
+  if (!name || !comment) return;
+  saveNewReview({ name, rating, comment, verified: false });
+  document.getElementById("reviewForm").reset();
+  showToast("¡Gracias por publicar tu opinión!");
+}
+
+function handlePostPurchaseReview(e) {
+  e.preventDefault();
+  const name = document.getElementById("ppName").value.trim();
+  const rating = parseInt(document.getElementById("ppRating").value);
+  const comment = document.getElementById("ppComment").value.trim();
+  if (!name || !comment) return;
+  saveNewReview({ name, rating, comment, product: lastPurchasedProducts, verified: true });
+  e.target.reset();
+  closePostPurchaseModal();
+  showToast("¡Opinión verificada publicada!");
+  document.getElementById("opiniones").scrollIntoView({ behavior: "smooth" });
+}
+
+function closePostPurchaseModal() { document.getElementById("postPurchaseModal").classList.remove("on"); }
+
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  localStorage.setItem('isiraDarkMode', isDark);
+  updateMoonIcon(isDark);
+  showToast(isDark ? "Modo Noche Activado" : "Modo Día Activado");
+}
+
+function updateMoonIcon(isDark) {
+  const icon = document.getElementById('moonIcon');
+  if (isDark) {
+    icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+  } else {
+    icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+  }
+}
+
+function renderNav() {
+  const nav = document.getElementById("nav");
+  nav.innerHTML = CATEGORIES.map(c => 
+    `<button class="${c === currentCategory && !showingOnlyFavs ? 'on' : ''}" onclick="filterCat('${c}')">${c}</button>`
+  ).join("");
+}
+
+function renderFilterPills() {
+  const pills = document.getElementById("filterPills");
+  pills.innerHTML = CATEGORIES.map(c => 
+    `<button class="pill ${c === currentCategory && !showingOnlyFavs ? 'on' : ''}" onclick="filterCat('${c}')">${c}</button>`
+  ).join("");
+}
+
+function renderCategories() {
+  const catsContainer = document.getElementById("cats");
+  catsContainer.innerHTML = CAT_CARDS.map(c => `
+    <button class="cat" onclick="filterCat('${c.name}')">
+      <div class="ci" style="background-image:url('${c.img}')"></div>
+      <span>${c.name}</span>
+    </button>
+  `).join("");
+}
+
+function renderHero() {
+  const slide = HERO_SLIDES[heroIndex] || HERO_SLIDES[0];
+  document.getElementById("ht").innerText = slide.title;
+  document.getElementById("hp").innerText = slide.desc;
+  document.getElementById("hb").innerText = slide.btn;
+  document.getElementById("hb").onclick = () => filterCat(slide.cat);
+  document.getElementById("heroImg").src = slide.img;
+
+  const dots = document.getElementById("dots");
+  dots.innerHTML = HERO_SLIDES.map((_, i) => `<i class="${i === heroIndex ? 'on' : ''}" onclick="setHero(${i})"></i>`).join("");
+}
+
+function nextHero() { heroIndex = (heroIndex + 1) % HERO_SLIDES.length; renderHero(); }
+function prevHero() { heroIndex = (heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
+function setHero(i) { heroIndex = i; renderHero(); }
+
+function filterCat(cat) {
+  currentCategory = cat;
+  showingOnlyFavs = false;
+  document.getElementById("stitle").innerText = cat === "Todos" ? "Todos los Productos" : cat;
+  renderNav();
+  renderFilterPills();
+  render();
+  document.getElementById("tienda").scrollIntoView({ behavior: "smooth" });
+}
+
+function toggleFavFilter() {
+  showingOnlyFavs = !showingOnlyFavs;
+  document.getElementById("stitle").innerText = showingOnlyFavs ? "Mis Favoritos" : (currentCategory === "Todos" ? "Todos los Productos" : currentCategory);
+  renderNav();
+  renderFilterPills();
+  render();
+}
+
+function getProductVisualHTML(p, isQuickview = false) {
+  const svgOverlay = p.overlayType === "prime" ? PRIME_OVERLAY_SVG : (p.overlayType === "disney" ? DISNEY_OVERLAY_SVG : p.overlaySvg);
+  if (svgOverlay) {
+    return `
+      <div class="gift-card-wrap" style="${isQuickview ? 'aspect-ratio:3/4; border-radius:10px;' : ''}">
+        <img class="gift-bg" src="${p.img}" alt="${escapeHTML(p.name)}" loading="lazy">
+        <div class="gift-shade"></div>
+        ${svgOverlay}
+      </div>
+    `;
+  }
+  return `<img class="${isQuickview ? 'qv-main-img' : 'prod-img'}" src="${p.img}" alt="${escapeHTML(p.name)}" loading="lazy">`;
+}
+
+function render() {
+  const q = document.getElementById("q").value.toLowerCase();
+  const sort = document.getElementById("sort").value;
+  const grid = document.getElementById("grid");
+
+  let list = PRODUCTS.filter(p => {
+    const matchCat = currentCategory === "Todos"
+      ? p.cat !== "Sets de regalo"
+      : p.cat === currentCategory;
+    const matchSearch = p.name.toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    const matchFav = !showingOnlyFavs || favState.includes(p.id);
+    return (showingOnlyFavs ? true : matchCat) && matchSearch && matchFav;
+  });
+
+  if (sort === "a") list.sort((a, b) => a.price - b.price);
+  if (sort === "d") list.sort((a, b) => b.price - a.price);
+  if (sort === "n") list.sort((a, b) => a.name.localeCompare(b.name));
+
+  document.getElementById("count").innerText = `${list.length} producto(s)`;
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:var(--mut);">No se encontraron productos.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(p => buildProductCardHTML(p, false)).join("");
+  document.getElementById("fc").innerText = favState.length;
+}
+
+function toggleFav(id) {
+  if (favState.includes(id)) {
+    favState = favState.filter(i => i !== id);
+    showToast("Eliminado de favoritos");
+  } else {
+    favState.push(id);
+    showToast("Guardado en favoritos");
+  }
+  persistState();
+  render();
+}
+
+function addToCart(id) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod || prod.soldOut) {
+    showToast("Este producto está agotado");
+    return;
+  }
+
+  const exist = cartState.find(item => item.id === id);
+  if (exist) {
+    exist.qty += 1;
+  } else {
+    cartState.push({ id, qty: 1 });
+  }
+  persistState();
+  updateCartUI();
+  toggleCart(true);
+  showToast("Añadido a tu bolsa");
+}
+
+function changeQty(id, delta) {
+  const item = cartState.find(i => i.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cartState = cartState.filter(i => i.id !== id);
+    }
+  }
+  persistState();
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const container = document.getElementById("items");
+  let total = 0;
+  let totalItems = 0;
+
+  container.innerHTML = cartState.map(item => {
+    const p = PRODUCTS.find(prod => prod.id === item.id);
+    if (!p || p.soldOut) return "";
+    const itemSub = p.price * item.qty;
+    total += itemSub;
+    totalItems += item.qty;
+
+    return `
+      <div class="it">
+        <img src="${p.img}" alt="${escapeHTML(p.name)}">
+        <div>
+          <b>${escapeHTML(p.name)}</b>
+          <div>${formatPrice(p.price)}</div>
+          <div class="q">
+            <button onclick="changeQty(${p.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        </div>
+        <div style="font-weight:700; color:var(--fg);">${formatPrice(itemSub)}</div>
+      </div>
+    `;
+  }).join("");
+
+  if (totalItems === 0) {
+    container.innerHTML = `<div style="text-align:center; padding: 40px; color:var(--mut);">Tu bolsa está vacía.</div>`;
+  }
+
+  document.getElementById("tot").innerText = formatPrice(total);
+  document.getElementById("cc").innerText = totalItems;
+}
+
+function toggleCart(open) {
+  document.getElementById("ov").classList.toggle("on", open);
+  document.getElementById("dr").classList.toggle("on", open);
+}
+
+function openQuickview(id) {
+  const p = PRODUCTS.find(item => item.id === id);
+  if (!p) return;
+  const isSoldOut = Boolean(p.soldOut);
+  document.getElementById("qvi").innerHTML = getProductVisualHTML(p, true);
+  document.getElementById("qvt").innerHTML = `
+    <h3>${escapeHTML(p.name)}</h3>
+    <p style="color:var(--mut); margin-bottom:10px; font-size:12px; text-transform:uppercase;">${escapeHTML(p.cat)}</p>
+    <p style="margin-bottom:16px; font-size:14px; line-height:1.5;">${escapeHTML(p.desc || "")}</p>
+    <div style="font-size:20px; font-weight:700; color:var(--fg); margin-bottom:16px;">${formatPrice(p.price)}</div>
+    ${isSoldOut
+      ? `<button class="add sold-out-btn" disabled>Producto Agotado</button>`
+      : `<button class="add" onclick="addToCart(${p.id}); closeQuickview();">Agregar a la Bolsa</button>`
+    }
+  `;
+  document.getElementById("qvw").classList.add("on");
+}
+
+function closeQuickview() { document.getElementById("qvw").classList.remove("on"); }
+
+function checkout() {
+  const validItems = cartState.filter(item => {
+    const p = PRODUCTS.find(prod => prod.id === item.id);
+    return p && !p.soldOut;
+  });
+
+  if (validItems.length === 0) {
+    showToast("Tu bolsa está vacía");
+    return;
+  }
+
+  const clientName = document.getElementById("cartClientName").value.trim();
+  const clientCity = document.getElementById("cartClientCity").value.trim();
+  const payMethod = document.getElementById("cartPayMethod").value;
+
+  const orderCode = "IS-" + Math.floor(1000 + Math.random() * 9000);
+  let text = `*NUEVO PEDIDO - ISIRA PERÚ*\n*Código:* ${orderCode}\n`;
+  if (clientName) text += `*Cliente:* ${clientName}\n`;
+  if (clientCity) text += `*Entrega:* ${clientCity}\n`;
+  text += `*Método de pago:* ${payMethod}\n\n`;
+
+  let total = 0;
+  let productNames = [];
+
+  validItems.forEach(item => {
+    const p = PRODUCTS.find(prod => prod.id === item.id);
+    if (!p) return;
+    const itemSub = p.price * item.qty;
+    total += itemSub;
+    productNames.push(p.name);
+    text += `• ${p.name} x${item.qty} - ${formatPrice(itemSub)}\n`;
+  });
+
+  text += `\n*TOTAL:* ${formatPrice(total)}`;
+  text += `\n\n¡Hola! Quisiera coordinar el pago y envío de mi pedido.`;
+
+  lastPurchasedProducts = productNames.join(", ");
+  document.getElementById("purchasedSummary").innerText = lastPurchasedProducts;
+  document.getElementById("generatedOrderCode").innerText = orderCode;
+  if (clientName) document.getElementById("ppName").value = clientName;
+
+  window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+
+  cartState = [];
+  persistState();
+  updateCartUI();
+  toggleCart(false);
+  setTimeout(() => {
+    document.getElementById("postPurchaseModal").classList.add("on");
+  }, 600);
+}
+
+function openWhatsAppContact(e) {
+  e.preventDefault();
+  window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("¡Hola! Quisiera hacer una consulta sobre sus productos en ISIRA Perú.")}`, "_blank");
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.innerText = msg;
+  toast.style.display = "block";
+  setTimeout(() => { toast.style.display = "none"; }, 2500);
+}
+</script>
+</body>
+</html>
