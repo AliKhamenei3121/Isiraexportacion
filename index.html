@@ -360,7 +360,7 @@
     .pill { padding: 7px 18px; border-radius: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); background: var(--soft); color: var(--mut); transition: all 0.2s; }
     .pill:hover { border-color: var(--fg); color: var(--fg); }
     .pill.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-    select { background: var(--soft); color: var(--fg); border: 1px solid var(--line); padding: 8px 14px; font: inherit; font-size: 13px; border-radius: 20px; outline: 0; cursor: pointer; }
+    select { background: var(--soft); color: var(--fg); border: 1px solid var(--line); padding: 8px 14px; font-inherit; font-size: 13px; border-radius: 20px; outline: 0; cursor: pointer; }
 
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; width: 100%; }
     .p { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; position: relative; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.03); min-width: 0; user-select: none; }
@@ -632,24 +632,6 @@
       transform: translateY(-50%) translateX(0);
     }
 
-    .fs-icon.ai {
-      width: 48px;
-      height: 48px;
-      padding: 0;
-      overflow: visible;
-      background: #ffffff;
-      border: 2px solid #111114;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-    }
-
-    .fs-icon.ai img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-
     .fs-icon.ig {
       background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
     }
@@ -681,111 +663,8 @@
     @media(max-width: 767px) {
       .floating-socials { right: 10px; bottom: 14px; gap: 9px; padding: 7px 6px; }
       .fs-icon { width: 39px; height: 39px; }
-      .fs-icon.ai { width: 43px; height: 43px; }
       .fs-icon svg { width: 17px; height: 17px; }
       .fs-icon::before { display: none; }
-    }
-
-    /* =========================================================================
-       PANEL CHAT ASISTENTE IA
-       ========================================================================= */
-    .ai-chat-box {
-      position: fixed;
-      right: 88px;
-      bottom: 22px;
-      width: min(395px, calc(100vw - 24px));
-      background: var(--bg);
-      color: var(--fg);
-      border: 1.5px solid #111114;
-      border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-      z-index: 95;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-      animation: aiPopIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    @keyframes aiPopIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .ai-chat-box.on { display: flex; }
-
-    .ai-head {
-      background: linear-gradient(135deg, #0d0d10 0%, #1b1b22 100%);
-      color: #fff;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .ai-head-profile { display: flex; align-items: center; gap: 11px; }
-    .ai-head-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #ffffff;
-      flex-shrink: 0;
-    }
-    .ai-head-info { display: flex; flex-direction: column; line-height: 1.25; }
-    .ai-head-info b { font: 600 15px "Cormorant Garamond", Georgia, serif; letter-spacing: 0.16em; color: #ffffff; text-transform: uppercase; }
-    .ai-head-sub { font-size: 9.5px; color: #b5b0b4; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
-
-    .ai-close-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      font-size: 15px;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s, color 0.2s;
-    }
-    .ai-close-btn:hover { background: #ffffff; color: #0c0c0e; }
-
-    .ai-msgs {
-      padding: 16px;
-      height: 315px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 13.5px;
-      background: #f9f8fa;
-    }
-    body.dark-mode .ai-msgs { background: #111115; }
-
-    .ai-msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 90%; }
-    .ai-msg-row.bot { align-self: flex-start; }
-    .ai-msg-row.usr { align-self: flex-end; flex-direction: row-reverse; }
-    .ai-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid #111114; flex-shrink: 0; }
-
-    .msg-bot, .msg-usr { padding: 11px 15px; border-radius: 18px; line-height: 1.52; box-shadow: 0 3px 10px rgba(0,0,0,0.05); word-wrap: break-word; }
-    .msg-bot { background: #ffffff; border: 1px solid var(--line); color: #111114; border-bottom-left-radius: 4px; }
-    body.dark-mode .msg-bot { background: #1a1a20; color: #f4f4f6; border-color: #2b2b34; }
-    .msg-usr { background: #111114; color: #ffffff; border-bottom-right-radius: 4px; }
-    body.dark-mode .msg-usr { background: #ffffff; color: #0c0c0e; font-weight: 500; }
-
-    .ai-typing { font-size: 11px; color: var(--mut); font-style: italic; padding: 6px 12px; }
-
-    .ai-quick { display: flex; gap: 6px; padding: 9px 12px; overflow-x: auto; background: var(--bg); border-top: 1px solid var(--line); }
-    .ai-quick::-webkit-scrollbar { display: none; }
-    .ai-quick button { font-size: 11px; padding: 6px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; font-weight: 500; }
-    .ai-quick button:hover { border-color: var(--fg); }
-
-    .ai-input { display: flex; border-top: 1px solid var(--line); background: var(--bg); padding: 9px 10px; gap: 7px; align-items: center; }
-    .ai-input input { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--fg); border-radius: 22px; padding: 9px 14px; font-size: 15px; outline: none; min-width: 0; transition: border-color 0.2s; }
-    .ai-input input:focus { border-color: var(--fg); }
-    .ai-input button { background: #111114; color: #ffffff; font-weight: 700; font-size: 12px; padding: 9px 16px; border-radius: 22px; letter-spacing: 0.04em; transition: all 0.2s; }
-    .ai-input button:hover { opacity: 0.88; }
-    .ai-input button:disabled { opacity: 0.6; cursor: wait; }
-
-    @media(max-width: 767px) {
-      .ai-chat-box { right: 12px; bottom: 74px; width: calc(100vw - 24px); }
-      .ai-msgs { height: 270px; }
     }
 
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #111114; color: #ffffff; border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; z-index: 300; display: none; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-align: center; max-width: 90vw; }
@@ -1078,41 +957,8 @@
   </div>
 </div>
 
-<!-- PANEL CHAT ASISTENTE IA -->
-<div class="ai-chat-box" id="aiChatBox">
-  <div class="ai-head">
-    <div class="ai-head-profile">
-      <img src="IA isira.jpg" alt="Asistente ISIRA" class="ai-head-avatar">
-      <div class="ai-head-info">
-        <b>✦ ISIRA AI</b>
-        <span class="ai-head-sub">Asesora Oficial • ISIRA Perú</span>
-      </div>
-    </div>
-    <button class="ai-close-btn" onclick="toggleAIChat()" aria-label="Cerrar chat">✕</button>
-  </div>
-  <div class="ai-msgs" id="aiMsgs">
-    <div class="ai-msg-row bot">
-      <img src="IA isira.jpg" alt="IA ISIRA" class="ai-mini-av">
-      <div class="msg-bot">¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedo charlar contigo sobre cualquier tema o ayudarte a elegir el perfume perfecto según tu estilo. ¿Cómo estás hoy?</div>
-    </div>
-  </div>
-  <div class="ai-quick">
-    <button onclick="sendQuickAI('Hola, ¿cómo estás?')">👋 Saludar</button>
-    <button onclick="sendQuickAI('Recomiéndame un perfume dulce y femenino')">✨ Perfume dulce</button>
-    <button onclick="sendQuickAI('¿Qué fragancias tienen disponibles ahora?')">🌸 Disponibles</button>
-    <button onclick="sendQuickAI('¿Qué medios de pago aceptan?')">💳 Pagos</button>
-  </div>
-  <form class="ai-input" onsubmit="handleAIChat(event)">
-    <input type="text" id="aiUserInput" placeholder="Cuéntame qué buscas o conversemos..." autocomplete="off">
-    <button type="submit" id="aiSendBtn">Enviar</button>
-  </form>
-</div>
-
-<!-- REDES SOCIALES + IA FLOTANTES -->
+<!-- REDES SOCIALES FLOTANTES -->
 <div class="floating-socials">
-  <button class="fs-icon ai" data-label="✦ Asesora ISIRA AI" onclick="toggleAIChat()" aria-label="Asistente Virtual ISIRA">
-    <img src="IA isira.jpg" alt="Asistente IA ISIRA">
-  </button>
   <a class="fs-icon ig" data-label="Instagram @isiraoffical" href="https://www.instagram.com/isiraoffical/?hl=es" target="_blank" aria-label="Instagram">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
   </a>
@@ -1296,12 +1142,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CONFIGURACIÓN DE IA (MODELO GEMINI-3.5-FLASH-LITE) ===== */
-const GEMINI_API_KEY = "AQ.Ab8RN6J3rezNOeYlBt3KSEyiX44bevDBQfXn7gaIn5q1hc8vTw";
-const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
-const AI_AVATAR_IMG = "IA isira.jpg";
-let aiChatHistory = [];
-
 /* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
 const ADMIN_CREDS = { user: "Cindy1", pass: "ingeneriademinas" };
 const STORE_DATA_KEY = "isiraStoreCMS_v5";
@@ -2037,7 +1877,7 @@ async function saveAndSyncFirebase() {
 
 function downloadUpdatedHTML() {
   const docClone = document.documentElement.cloneNode(true);
-  docClone.querySelectorAll(".adm-ov, .ov, .qvw, .ai-chat-box").forEach(el => el.classList.remove("on", "show"));
+  docClone.querySelectorAll(".adm-ov, .ov, .qvw").forEach(el => el.classList.remove("on", "show"));
   const fab = docClone.querySelector("#adminFabBtn");
   if (fab) fab.classList.remove("show");
   const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
@@ -2056,130 +1896,6 @@ function toggleCurrency() {
   render();
   updateCartUI();
   showToast(`Moneda cambiada a ${CFG.currency === "PEN" ? "Soles (S/.)" : "Dólares ($)"}`);
-}
-
-/* =========================================================================
-   ASISTENTE VIRTUAL ISIRA AI (CONECTADO A GEMINI-3.5-FLASH-LITE)
-   ========================================================================= */
-function toggleAIChat() {
-  const box = document.getElementById("aiChatBox");
-  box.classList.toggle("on");
-  if (box.classList.contains("on")) {
-    setTimeout(() => document.getElementById("aiUserInput").focus(), 120);
-  }
-}
-
-function sendQuickAI(text) {
-  document.getElementById("aiUserInput").value = text;
-  handleAIChat(new Event("submit"));
-}
-
-function formatAIText(raw) {
-  let safe = escapeHTML(raw);
-  safe = safe.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
-  safe = safe.replace(/\n/g, '<br>');
-  return safe;
-}
-
-function buildIsiraSystemPrompt() {
-  const catalogSummary = PRODUCTS.map(p => {
-    const status = p.soldOut ? "AGOTADO" : `DISPONIBLE a ${formatPrice(p.price)}`;
-    return `- ${p.name} [${p.cat}] (${status}): ${p.desc || ""}`;
-  }).join("\n");
-
-  return `Eres ISIRA AI, una inteligencia artificial impulsada por Google Gemini que trabaja como asesora comercial y anfitriona oficial de ISIRA Perú.
-1. Eres 100% libre y conversacional como Gemini: si te preguntan qué IA eres, responde con naturalidad que eres ISIRA AI impulsada por tecnología Gemini de Google. Si te hablan de cualquier tema general, la vida, ideas, consejos o saludos, conversa de forma inteligente, cercana, fluida y natural.
-2. Cuando te pregunten por perfumes, regalos o compras en ISIRA Perú, asesora con los precios y productos exactos del catálogo.
-
-CATÁLOGO ACTUAL DE ISIRA PERÚ:
-${catalogSummary}
-
-Datos de tienda:
-- Pagos: Yape, Plin, transferencia BCP/Interbank y contra entrega en Lima.
-- Envíos: Lima y todo el Perú.`;
-}
-
-async function callGeminiWithFallback(contentsPayload, systemText) {
-  let lastErr = null;
-  for (const modelName of GEMINI_MODELS) {
-    try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents: contentsPayload,
-          generationConfig: { temperature: 0.9, maxOutputTokens: 600 }
-        })
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data?.error?.message || `HTTP ${response.status}`);
-      }
-      const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (rawReply) return rawReply;
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr || new Error("No se pudo obtener respuesta de Gemini");
-}
-
-async function handleAIChat(e) {
-  e.preventDefault();
-  const input = document.getElementById("aiUserInput");
-  const sendBtn = document.getElementById("aiSendBtn");
-  const text = input.value.trim();
-  if (!text) return;
-
-  const msgs = document.getElementById("aiMsgs");
-  msgs.innerHTML += `
-    <div class="ai-msg-row usr">
-      <div class="msg-usr">${escapeHTML(text)}</div>
-    </div>
-  `;
-  input.value = "";
-  msgs.scrollTop = msgs.scrollHeight;
-
-  const typingId = "aiTyping_" + Date.now();
-  msgs.innerHTML += `
-    <div class="ai-msg-row bot" id="${typingId}">
-      <img src="${AI_AVATAR_IMG}" alt="IA ISIRA" class="ai-mini-av">
-      <div class="msg-bot ai-typing">Escribiendo...</div>
-    </div>
-  `;
-  msgs.scrollTop = msgs.scrollHeight;
-  sendBtn.disabled = true;
-
-  aiChatHistory.push({ role: "user", parts: [{ text }] });
-  if (aiChatHistory.length > 16) aiChatHistory = aiChatHistory.slice(-16);
-
-  let replyHTML = "";
-
-  try {
-    const rawReply = await callGeminiWithFallback(aiChatHistory, buildIsiraSystemPrompt());
-    aiChatHistory.push({ role: "model", parts: [{ text: rawReply }] });
-    replyHTML = formatAIText(rawReply);
-  } catch (err) {
-    replyHTML = `Tuve un pequeño inconveniente de conexión (${escapeHTML(err.message)}), pero dime qué perfume o producto de <b>ISIRA Perú</b> buscas y te ayudo al instante ✨.`;
-  } finally {
-    const typingEl = document.getElementById(typingId);
-    if (typingEl) typingEl.remove();
-
-    msgs.innerHTML += `
-      <div class="ai-msg-row bot">
-        <img src="${AI_AVATAR_IMG}" alt="IA ISIRA" class="ai-mini-av">
-        <div class="msg-bot">${replyHTML}</div>
-      </div>
-    `;
-    msgs.scrollTop = msgs.scrollHeight;
-    sendBtn.disabled = false;
-  }
 }
 
 /* ===== GESTIÓN DE OPINIONES REALES ===== */
