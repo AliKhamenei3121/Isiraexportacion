@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>ISIRA | Alta Perfumería & Comercio Nacional Perú</title>
-  <link rel="icon" id="faviconLink" href="isidora.jpg" type="image/jpeg">
-  <link rel="apple-touch-icon" id="appleIconLink" href="isidora.jpg">
+  <link rel="icon" id="faviconLink" href="isiracopia.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" id="appleIconLink" href="isiracopia.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -748,7 +748,7 @@
 <header>
   <div class="header-inner">
     <a class="brand-link" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA Perú">
-      <img src="isidora.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
+      <img src="isiracopia.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
       <span class="brand-title">ISIRA</span>
     </a>
 
@@ -1090,7 +1090,7 @@
         <div class="adm-card-box">
           <h4>2. Logo Principal</h4>
           <div class="img-mini-row">
-            <img id="admLogoPreview" src="isidora.jpg" alt="Logo">
+            <img id="admLogoPreview" src="isiracopia.jpg" alt="Logo">
             <div style="flex:1;">
               <label class="file-upload-btn">
                 📸 Cambiar foto del Logo ISIRA
@@ -1157,7 +1157,7 @@ const DEFAULT_CFG = {
   currency: "PEN",
   tasaUSD: 3.75,
   whatsapp: "51908732482",
-  logoImg: "isidora.jpg"
+  logoImg: "isiracopia.jpg"
 };
 let CFG = { ...DEFAULT_CFG };
 
@@ -1538,8 +1538,13 @@ function updateCloudBadge(connected) {
 }
 
 function applySiteVisualSettings() {
+  const logoSrc = CFG.logoImg || DEFAULT_CFG.logoImg;
   const logoEl = document.getElementById("headerLogoImg");
-  if (logoEl && CFG.logoImg) logoEl.src = CFG.logoImg;
+  const favEl = document.getElementById("faviconLink");
+  const appleEl = document.getElementById("appleIconLink");
+  if (logoEl) logoEl.src = logoSrc;
+  if (favEl) favEl.href = logoSrc;
+  if (appleEl) appleEl.href = logoSrc;
 }
 
 /* =========================================================================
