@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>ISIRA | Alta Perfumería & Comercio Nacional Perú</title>
-  <link rel="icon" id="faviconLink" href="./isiracopia.jpg" type="image/jpeg">
-  <link rel="shortcut icon" href="./isiracopia.jpg" type="image/jpeg">
-  <link rel="apple-touch-icon" id="appleIconLink" href="./isiracopia.jpg">
-  <meta property="og:image" content="./isiracopia.jpg">
+  <link rel="icon" href="isiracopia.jpg" type="image/jpeg">
+  <link rel="shortcut icon" href="isiracopia.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="isiracopia.jpg">
+  <meta property="og:image" content="isiracopia.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,6 @@
       --silver: #d4d2d8;
       --accent-dark: #18181c;
       --card: #fcfbfc;
-      /* Paleta exclusiva del encabezado original rosa blush y dorado */
       --hdr-bg: #fdfbfb;
       --hdr-blush: #f9eef2;
       --hdr-line: #eedce3;
@@ -62,7 +61,7 @@
     input, select, textarea { touch-action: manipulation; }
 
     /* =========================================================================
-       HEADER ORIGINAL RESTAURADO (1 FILA ROSA BLUSH Y DORADO CHAMPÁN)
+       HEADER ROSA BLUSH Y DORADO CHAMPÁN
        ========================================================================= */
     header {
       position: sticky;
@@ -104,6 +103,7 @@
       box-shadow: 0 3px 12px rgba(184, 137, 58, 0.22);
       transition: transform 0.25s ease;
       background: #141113;
+      display: block;
     }
     .brand-link:hover .brand-img { transform: scale(1.05); }
 
@@ -237,7 +237,7 @@
     }
 
     /* =========================================================================
-       HERO BANNER PRINCIPAL
+       HERO BANNER PRINCIPAL CON VIDEO DE FONDO (VICOTRIAAA7.mp4)
        ========================================================================= */
     .hero {
       min-height: 62vh;
@@ -259,7 +259,7 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
-      opacity: 0.92;
+      opacity: 0.94;
       pointer-events: none;
     }
     .hero-overlay {
@@ -671,87 +671,14 @@
     }
 
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #111114; color: #ffffff; border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; z-index: 300; display: none; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-align: center; max-width: 90vw; }
-
-    /* =========================================================================
-       PANEL ADMINISTRADOR SECRETO (CINDY1)
-       ========================================================================= */
-    .admin-fab {
-      position: fixed; left: 14px; bottom: 16px; z-index: 90;
-      background: #111114;
-      color: #fff; border: 1.5px solid rgba(255,255,255,0.3);
-      padding: 10px 16px; border-radius: 30px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-      display: none; align-items: center; gap: 7px;
-    }
-    .admin-fab.show { display: inline-flex; }
-
-    .adm-ov { position: fixed; inset: 0; background: rgba(10, 10, 14, 0.82); z-index: 220; display: none; place-items: center; padding: 12px; backdrop-filter: blur(6px); }
-    .adm-ov.on { display: grid; }
-
-    .adm-login-box { background: var(--bg); color: var(--fg); width: 100%; max-width: 390px; padding: 28px 24px; border-radius: 20px; border: 1.5px solid var(--fg); box-shadow: 0 25px 60px rgba(0,0,0,0.45); position: relative; }
-    .adm-login-box h3 { font: 500 24px "Cormorant Garamond", Georgia, serif; text-align: center; margin-bottom: 6px; }
-    .adm-login-box p { font-size: 12px; color: var(--mut); text-align: center; margin-bottom: 18px; }
-
-    .adm-panel { background: var(--bg); color: var(--fg); width: 100%; max-width: 1020px; height: 92vh; border-radius: 20px; border: 1.5px solid var(--fg); box-shadow: 0 25px 70px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden; }
-    .adm-top { background: #111114; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.14); }
-    .adm-top h3 { font: 500 20px "Cormorant Garamond", Georgia, serif; color: #ffffff; letter-spacing: 0.05em; }
-    .adm-status { font-size: 10px; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,0.14); color: #fff; font-weight: 700; }
-    .adm-tabs { display: flex; gap: 6px; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); overflow-x: auto; flex-shrink: 0; }
-    .adm-tabs::-webkit-scrollbar { display: none; }
-    .adm-tab { padding: 8px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--line); background: var(--bg); color: var(--mut); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
-    .adm-tab.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-
-    .adm-body { flex: 1; overflow-y: auto; padding: 20px; }
-    .adm-sec { display: none; }
-    .adm-sec.on { display: block; }
-
-    .adm-grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: start; }
-    @media(max-width: 767px) {
-      .adm-grid-2 { grid-template-columns: 1fr; }
-      .adm-body { padding: 14px; }
-    }
-
-    .adm-field { margin-bottom: 12px; }
-    .adm-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mut); margin-bottom: 5px; }
-    .adm-field input, .adm-field select, .adm-field textarea { width: 100%; border: 1px solid var(--line); background: var(--soft); color: var(--fg); padding: 10px 12px; border-radius: 10px; font-size: 16px; outline: none; font-family: inherit; }
-    .adm-field input:focus, .adm-field select:focus, .adm-field textarea:focus { border-color: var(--fg); }
-    .adm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    .file-upload-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px dashed var(--fg); background: var(--soft); color: var(--fg); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; }
-    .file-upload-btn:hover { opacity: 0.85; }
-
-    .adm-btn { background: var(--fg); color: var(--bg); padding: 12px 20px; border-radius: 25px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .adm-btn:hover { opacity: 0.88; }
-    .adm-btn.gold { background: #111114; color: #ffffff; }
-    .adm-btn.danger { background: #dc2626; color: #fff; padding: 7px 12px; font-size: 10px; }
-    .adm-btn.sm { padding: 7px 13px; font-size: 10px; }
-
-    .tpl-preview-wrap { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
-    .tpl-preview-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg); text-align: center; margin-bottom: 12px; }
-    .tpl-card-demo { max-width: 260px; margin: 0 auto; pointer-events: none; }
-
-    .adm-prod-list { display: flex; flex-direction: column; gap: 12px; }
-    .adm-prod-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
-    .adm-prod-item img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; }
-    .adm-prod-actions { display: flex; flex-direction: column; gap: 6px; }
-    @media(max-width: 550px) {
-      .adm-prod-item { grid-template-columns: 56px 1fr; }
-      .adm-prod-actions { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
-    }
-
-    .adm-card-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
-    .adm-card-box h4 { font: 500 18px "Cormorant Garamond", Georgia, serif; color: var(--fg); margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-    .img-mini-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .img-mini-row img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; border: 1px solid var(--fg); flex-shrink: 0; }
   </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <a class="brand-link" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA Perú">
-      <img src="./isiracopia.jpg" onerror="this.onerror=null;this.src='isiracopia.jpg';" alt="ISIRA" class="brand-img" id="headerLogoImg">
+    <a class="brand-link" onclick="filterCat('Todos')" title="ISIRA Perú">
+      <img src="isiracopia.jpg" onerror="this.onerror=null;this.src='./isiracopia.jpg';" alt="" class="brand-img">
       <span class="brand-title">ISIRA</span>
     </a>
 
@@ -767,10 +694,6 @@
 
       <button class="ic" id="darkModeBtn" title="Cambiar Modo Noche/Día" onclick="toggleDarkMode()">
         <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-      </button>
-
-      <button class="ic" title="Acceso Propietaria" onclick="openAccountOrAdmin()">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
       </button>
 
       <button class="ic" title="Favoritos" onclick="toggleFavFilter()">
@@ -973,207 +896,24 @@
   </a>
 </div>
 
-<button class="admin-fab" id="adminFabBtn" onclick="openAdminPanel()">⚙️ Panel Cindy</button>
-
-<!-- MODAL LOGIN SECRETO -->
-<div class="adm-ov" id="adminLoginModal" onclick="if(event.target===this)closeAdminLogin()">
-  <div class="adm-login-box">
-    <button class="qvx" onclick="closeAdminLogin()">✕</button>
-    <div style="text-align:center; font-size:28px; margin-bottom:6px;">🔐</div>
-    <h3>Acceso Propietaria ISIRA</h3>
-    <p>Ingresa tus credenciales privadas para editar productos, precios e imágenes de la tienda.</p>
-    <form onsubmit="handleAdminLogin(event)">
-      <div class="adm-field">
-        <label>Usuario</label>
-        <input type="text" id="admUser" placeholder="Ingresa tu usuario" autocomplete="username" required>
-      </div>
-      <div class="adm-field">
-        <label>Contraseña</label>
-        <input type="password" id="admPass" placeholder="••••••••••••" autocomplete="current-password" required>
-      </div>
-      <button type="submit" class="adm-btn gold" style="width:100%; margin-top:6px;">Entrar al Panel</button>
-    </form>
-  </div>
-</div>
-
-<!-- PANEL ADMINISTRADOR COMPLETO -->
-<div class="adm-ov" id="adminPanelModal">
-  <div class="adm-panel">
-    <div class="adm-top">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h3>✦ Panel Editor ISIRA — Hola, Cindy</h3>
-        <span class="adm-status" id="cloudSyncBadge">🟡 Guardado Local</span>
-      </div>
-      <button onclick="closeAdminPanel()" style="color:#fff; font-size:22px; padding:4px 8px;">✕</button>
-    </div>
-
-    <div class="adm-tabs">
-      <button class="adm-tab on" onclick="switchAdminTab('tabAdd', this)">➕ Agregar Producto (Plantilla)</button>
-      <button class="adm-tab" onclick="switchAdminTab('tabCatalog', this)">📦 Editar / Borrar Productos</button>
-      <button class="adm-tab" onclick="switchAdminTab('tabSite', this)">🖼️ Imágenes y Textos Web</button>
-      <button class="adm-tab" onclick="switchAdminTab('tabCloud', this)">☁️ Nube Firebase y Respaldo</button>
-    </div>
-
-    <div class="adm-body">
-      <div class="adm-sec on" id="tabAdd">
-        <div class="adm-grid-2">
-          <div>
-            <h4 style="font: 500 20px 'Cormorant Garamond', Georgia, serif; margin-bottom:14px; color:var(--fg);" id="formProdHeading">Crear Nuevo Producto en el Catálogo</h4>
-            <input type="hidden" id="editProdId" value="">
-
-            <div class="adm-field">
-              <label>1. Foto del Producto</label>
-              <label class="file-upload-btn" style="margin-bottom:8px;">
-                📸 Seleccionar foto desde galería / cámara
-                <input type="file" accept="image/*" style="display:none;" onchange="handleProductPhotoUpload(event)">
-              </label>
-              <input type="text" id="prodImgInput" value="121313.jpg" placeholder="Ej. perfume1.jpeg o foto subida" oninput="updateTemplatePreview()">
-            </div>
-
-            <div class="adm-row-2">
-              <div class="adm-field">
-                <label>2. Categoría</label>
-                <select id="prodCatInput" onchange="updateTemplatePreview()">
-                  <option value="Perfumes">Perfumes</option>
-                  <option value="Sets de regalo">Sets de regalo</option>
-                  <option value="Tecnología">Tecnología</option>
-                </select>
-              </div>
-              <div class="adm-field">
-                <label>3. Etiqueta Superior</label>
-                <input type="text" id="prodTagInput" value="Nuevo" placeholder="Ej. Nuevo, Exclusivo, Popular" oninput="updateTemplatePreview()">
-              </div>
-            </div>
-
-            <div class="adm-field">
-              <label>4. Nombre del Producto *</label>
-              <input type="text" id="prodNameInput" placeholder="Ej. Isira Rose Velvet 100ml" oninput="updateTemplatePreview()">
-            </div>
-
-            <div class="adm-field">
-              <label>5. Precio Único (S/.) *</label>
-              <input type="number" step="0.10" id="prodPriceInput" value="59" oninput="updateTemplatePreview()">
-            </div>
-
-            <div class="adm-field">
-              <label>6. Descripción corta (Vista rápida)</label>
-              <textarea id="prodDescInput" rows="2" placeholder="Describe las notas o características del producto..."></textarea>
-            </div>
-
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-              <button type="button" class="adm-btn gold" onclick="saveProductFromTemplate()" id="saveProdBtn">✨ Publicar en la Tienda</button>
-              <button type="button" class="adm-btn" onclick="resetProductTemplateForm()" id="cancelEditProdBtn" style="display:none;">Cancelar edición</button>
-            </div>
-          </div>
-
-          <div class="tpl-preview-wrap">
-            <div class="tpl-preview-title">👁️ Vista Previa de Plantilla</div>
-            <div class="tpl-card-demo" id="templatePreviewContainer"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="adm-sec" id="tabCatalog">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-          <h4 style="font: 500 20px 'Cormorant Garamond', Georgia, serif; color:var(--fg);">Productos Activos en Tienda (<span id="admProdCount">0</span>)</h4>
-          <button type="button" class="adm-btn sm" onclick="restoreDefaultCatalog()">↺ Restaurar catálogo original</button>
-        </div>
-        <div class="adm-prod-list" id="admProdList"></div>
-      </div>
-
-      <div class="adm-sec" id="tabSite">
-        <div class="adm-card-box">
-          <h4>1. Contacto WhatsApp</h4>
-          <div class="adm-field">
-            <label>Número de WhatsApp de Pedidos (con código 51)</label>
-            <input type="text" id="siteWaInput" placeholder="51908732482">
-          </div>
-        </div>
-
-        <div class="adm-card-box">
-          <h4>2. Logo Principal</h4>
-          <div class="img-mini-row">
-            <img id="admLogoPreview" src="./isiracopia.jpg" alt="Logo">
-            <div style="flex:1;">
-              <label class="file-upload-btn">
-                📸 Cambiar foto del Logo ISIRA
-                <input type="file" accept="image/*" style="display:none;" onchange="handleSiteImageUpload(event, 'logo')">
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <div class="adm-card-box">
-          <h4>3. Imágenes de las 3 Categorías</h4>
-          <div id="admCatImagesEditor"></div>
-        </div>
-
-        <div class="adm-card-box">
-          <h4>4. Banners Principales (Carrusel Hero)</h4>
-          <div id="admHeroSlidesEditor"></div>
-        </div>
-
-        <button type="button" class="adm-btn gold" style="width:100%;" onclick="saveSiteSettingsFromAdmin()">💾 Guardar Todos los Cambios de la Web</button>
-      </div>
-
-      <div class="adm-sec" id="tabCloud">
-        <div class="adm-card-box">
-          <h4>☁️ Sincronización en la Nube Firebase</h4>
-          <div class="adm-field">
-            <label>URL de Firebase Realtime Database</label>
-            <input type="url" id="firebaseUrlInput" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com">
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="adm-btn gold" onclick="saveAndSyncFirebase()">🔗 Conectar y Subir Cambios a la Nube</button>
-            <button type="button" class="adm-btn" onclick="pullFromFirebase(true)">🔄 Descargar datos de la Nube</button>
-          </div>
-        </div>
-
-        <div class="adm-card-box">
-          <h4>📥 Respaldo Directo del Archivo HTML</h4>
-          <button type="button" class="adm-btn" onclick="downloadUpdatedHTML()">⬇️ Descargar index.html actualizado</button>
-        </div>
-
-        <div style="text-align:right; margin-top:16px;">
-          <button type="button" class="adm-btn danger" onclick="logoutAdmin()">Cerrar sesión de Cindy</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
-const ADMIN_CREDS = { user: "Cindy1", pass: "ingeneriademinas" };
-const STORE_DATA_KEY = "isiraStoreCMS_v6";
-const FIREBASE_URL_KEY = "isiraFirebaseUrl_v1";
-const ADMIN_SESSION_KEY = "isiraAdminLogged_v1";
-
-const DEFAULT_FIREBASE_URL = "https://isira-c75f3-default-rtdb.firebaseio.com";
-if (!localStorage.getItem(FIREBASE_URL_KEY) && DEFAULT_FIREBASE_URL) {
-  localStorage.setItem(FIREBASE_URL_KEY, DEFAULT_FIREBASE_URL);
-}
-
-const DEFAULT_CFG = {
+const CFG = {
   currency: "PEN",
   tasaUSD: 3.75,
-  whatsapp: "51908732482",
-  logoImg: "./isiracopia.jpg"
+  whatsapp: "51908732482"
 };
-let CFG = { ...DEFAULT_CFG };
 
 const CATEGORIES = ["Todos", "Perfumes"];
 
-const DEFAULT_CAT_CARDS = [
-  { name: "Perfumes", img: "./mujerlabios.jpg" },
-  { name: "Sets de regalo", img: "./mujeralas.jpg" },
-  { name: "Tecnología", img: "./mujeralas.jpg" }
+const CAT_CARDS = [
+  { name: "Perfumes", img: "mujerlabios.jpg" },
+  { name: "Sets de regalo", img: "imagen_2026-12-14_151946516.png" },
+  { name: "Tecnología", img: "mujeralas.jpg" }
 ];
-let CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
 
-const DEFAULT_HERO_SLIDES = [
+const HERO_SLIDES = [
   {
     title: "El Arte de la Fragancia",
     desc: "Notas exclusivas creadas para perdurar y destacar tu presencia.",
@@ -1196,7 +936,6 @@ const DEFAULT_HERO_SLIDES = [
     img: "vicotir4.jpg"
   }
 ];
-let HERO_SLIDES = JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES));
 
 const PRIME_OVERLAY_SVG = `
 <svg class="gift-overlay-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
@@ -1223,44 +962,22 @@ const DISNEY_OVERLAY_SVG = `
   <text x="300" y="665" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">4K UHD • ENTREGA INMEDIATA</text>
 </svg>`;
 
-const DEFAULT_PRODUCTS = [
-  { id: 1, name: "Isira Elixir Noir 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "prodcuto1.jpeg", desc: "Una fragancia oriental con notas de vainilla negra y jazmín silvestre." },
-  { id: 2, name: "Velvet Rose EDP 50ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", soldOut: false, img: "producto2.jpeg", desc: "Rosas frescas combinadas con un toque dulce de pimienta rosa." },
-  { id: 3, name: "Smartwatch Elite Serie", cat: "Tecnología", price: 59, oldPrice: 0, tag: "Exclusivo", soldOut: false, img: "producto3.jpeg", desc: "Diseño elegante con monitor de salud y sincronización total." },
-  { id: 4, name: "Auriculares SoundPro", cat: "Tecnología", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "producto4.jpeg", desc: "Cancelación de ruido activa con sonido envolvente premium." },
-  { id: 5, name: "Isira Golden Whisper 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "asasasasteamo.jpeg", desc: "Aroma cálido y envolvente con destellos de ámbar y flor de azahar." },
-  { id: 6, name: "Victoria Shimmer Mist 250ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Top Ventas", soldOut: false, img: "oñooas.jpeg", desc: "Bruma corporal perfumada con sutiles destellos luminosos y notas florales." },
-  { id: 7, name: "Isira Silk Bloom EDP 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Exclusivo", soldOut: false, img: "cak.jpeg", desc: "Pétalos de peonía blanca fusionados con almizcle suave y madera de sándalo." },
-  { id: 8, name: "Midnight Oud Reserve 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Edición Limitada", soldOut: false, img: "ptotio.jpeg", desc: "Esencia intensa y seductora de madera de oud, especias dulces y vainilla." },
-  { id: 9, name: "Isira Pure Essence EDP 75ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", soldOut: false, img: "perfume.jpeg", desc: "Frescura sofisticada con notas cítricas, lirio del valle y toque amaderado." },
-  { id: 10, name: "Rose Gold Couture 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Recomendado", soldOut: false, img: "perfume3.jpeg", desc: "Elegancia femenina con acordes de frambuesa, rosa damascena y praliné." },
-  { id: 11, name: "Isira Crystal Aura 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "perfume1.jpeg", desc: "Fragancia luminosa y duradera con notas de pera dulce, jazmín y ámbar blanco." },
-  { id: 12, name: "PRIME VIDEO POR UN MES", cat: "Sets de regalo", price: 59, oldPrice: 0, tag: "Regalo Digital", soldOut: false, img: "oñeto.jpg", overlayType: "prime", desc: "Acceso completo por 30 días a películas, series exclusivas y estrenos en alta definición. Entrega inmediata al finalizar tu compra." },
-  { id: 13, name: "DISNEY PLUS POR UN MES", cat: "Sets de regalo", price: 59, oldPrice: 0, tag: "Regalo Digital", soldOut: false, img: "peneto.jpg", overlayType: "disney", desc: "Disfruta 30 días de Disney, Pixar, Marvel, Star Wars y National Geographic en máxima calidad. Entrega rápida tras confirmar pedido." },
-  { id: 14, name: "Isira Velvet Night 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "121313.jpg", desc: "Nueva edición exclusiva ISIRA con estela sofisticada, cálida y de larga duración." }
+const PRODUCTS = [
+  { id: 1, name: "Isira Elixir Noir 100ml", cat: "Perfumes", price: 59, tag: "Nuevo", soldOut: false, img: "prodcuto1.jpeg", desc: "Una fragancia oriental con notas de vainilla negra y jazmín silvestre." },
+  { id: 2, name: "Velvet Rose EDP 50ml", cat: "Perfumes", price: 59, tag: "Popular", soldOut: false, img: "producto2.jpeg", desc: "Rosas frescas combinadas con un toque dulce de pimienta rosa." },
+  { id: 3, name: "Smartwatch Elite Serie", cat: "Tecnología", price: 59, tag: "Exclusivo", soldOut: false, img: "producto3.jpeg", desc: "Diseño elegante con monitor de salud y sincronización total." },
+  { id: 4, name: "Auriculares SoundPro", cat: "Tecnología", price: 59, tag: "Nuevo", soldOut: false, img: "producto4.jpeg", desc: "Cancelación de ruido activa con sonido envolvente premium." },
+  { id: 5, name: "Isira Golden Whisper 100ml", cat: "Perfumes", price: 59, tag: "Nuevo", soldOut: false, img: "asasasasteamo.jpeg", desc: "Aroma cálido y envolvente con destellos de ámbar y flor de azahar." },
+  { id: 6, name: "Victoria Shimmer Mist 250ml", cat: "Perfumes", price: 59, tag: "Top Ventas", soldOut: false, img: "oñooas.jpeg", desc: "Bruma corporal perfumada con sutiles destellos luminosos y notas florales." },
+  { id: 7, name: "Isira Silk Bloom EDP 100ml", cat: "Perfumes", price: 59, tag: "Exclusivo", soldOut: false, img: "cak.jpeg", desc: "Pétalos de peonía blanca fusionados con almizcle suave y madera de sándalo." },
+  { id: 8, name: "Midnight Oud Reserve 100ml", cat: "Perfumes", price: 59, tag: "Edición Limitada", soldOut: false, img: "ptotio.jpeg", desc: "Esencia intensa y seductora de madera de oud, especias dulces y vainilla." },
+  { id: 9, name: "Isira Pure Essence EDP 75ml", cat: "Perfumes", price: 59, tag: "Popular", soldOut: false, img: "perfume.jpeg", desc: "Frescura sofisticada con notas cítricas, lirio del valle y toque amaderado." },
+  { id: 10, name: "Rose Gold Couture 100ml", cat: "Perfumes", price: 59, tag: "Recomendado", soldOut: false, img: "perfume3.jpeg", desc: "Elegancia femenina con acordes de frambuesa, rosa damascena y praliné." },
+  { id: 11, name: "Isira Crystal Aura 100ml", cat: "Perfumes", price: 59, tag: "Nuevo", soldOut: false, img: "perfume1.jpeg", desc: "Fragancia luminosa y duradera con notas de pera dulce, jazmín y ámbar blanco." },
+  { id: 12, name: "PRIME VIDEO POR UN MES", cat: "Sets de regalo", price: 59, tag: "Regalo Digital", soldOut: false, img: "oñeto.jpg", overlayType: "prime", desc: "Acceso completo por 30 días a películas, series exclusivas y estrenos en alta definición. Entrega inmediata al finalizar tu compra." },
+  { id: 13, name: "DISNEY PLUS POR UN MES", cat: "Sets de regalo", price: 59, tag: "Regalo Digital", soldOut: false, img: "peneto.jpg", overlayType: "disney", desc: "Disfruta 30 días de Disney, Pixar, Marvel, Star Wars y National Geographic en máxima calidad. Entrega rápida tras confirmar pedido." },
+  { id: 14, name: "Isira Velvet Night 100ml", cat: "Perfumes", price: 59, tag: "Nuevo", soldOut: false, img: "121313.jpg", desc: "Nueva edición exclusiva ISIRA con estela sofisticada, cálida y de larga duración." }
 ];
-
-let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-
-function sanitizeAssetPath(src, fallback) {
-  if (!src) return fallback;
-  if (src.startsWith("data:")) return src;
-  const brokenFiles = ["alashombre.jpg", "4foto.jpg", "logoisira.jpg", "logo.jpg"];
-  const cleanName = src.replace(/^\.\//, "").toLowerCase();
-  if (brokenFiles.includes(cleanName)) return fallback;
-  return src;
-}
-
-function normalizeStoreVisuals() {
-  CFG.logoImg = sanitizeAssetPath(CFG.logoImg, "./isiracopia.jpg");
-  if (!Array.isArray(CAT_CARDS) || CAT_CARDS.length !== 3) {
-    CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
-  } else {
-    CAT_CARDS[0].img = sanitizeAssetPath(CAT_CARDS[0].img, "./mujerlabios.jpg");
-    CAT_CARDS[1].img = sanitizeAssetPath(CAT_CARDS[1].img, "./mujeralas.jpg");
-    CAT_CARDS[2].img = sanitizeAssetPath(CAT_CARDS[2].img, "./mujeralas.jpg");
-  }
-}
 
 function formatPrice(penAmount) {
   const val = Number(penAmount) || 0;
@@ -1273,6 +990,7 @@ function formatPrice(penAmount) {
 const REVIEWS_STORAGE_KEY = "isiraReviewsVerified_v1";
 const CART_STORAGE_KEY = "isiraCart_v1";
 const FAV_STORAGE_KEY = "isiraFavs_v1";
+const SOLDOUT_STORAGE_KEY = "isiraSoldOut_v1";
 
 let reviewsData = [];
 let lastPurchasedProducts = "";
@@ -1281,31 +999,24 @@ let cartState = [];
 let favState = [];
 let heroIndex = 0;
 let showingOnlyFavs = false;
-let isSyncingCloud = false;
 
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('gesturechange', e => e.preventDefault());
 document.addEventListener('gestureend', e => e.preventDefault());
 
-document.addEventListener("DOMContentLoaded", async () => {
-  localStorage.removeItem("isiraReviews");
-  localStorage.removeItem("isiraStoreCMS_v2");
-  localStorage.removeItem("isiraStoreCMS_v3");
-  localStorage.removeItem("isiraStoreCMS_v4");
-  localStorage.removeItem("isiraStoreCMS_v5");
-
-  loadStoreCMSFromLocal();
-  normalizeStoreVisuals();
-
+document.addEventListener("DOMContentLoaded", () => {
   try {
     cartState = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
     favState = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
+    const soldOutIds = JSON.parse(localStorage.getItem(SOLDOUT_STORAGE_KEY) || "[]");
+    if (Array.isArray(soldOutIds)) {
+      PRODUCTS.forEach(p => { p.soldOut = soldOutIds.includes(p.id); });
+    }
   } catch (e) {
     cartState = [];
     favState = [];
   }
 
-  applySiteVisualSettings();
   renderNav();
   renderFilterPills();
   renderCategories();
@@ -1315,19 +1026,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadReviews();
   setInterval(nextHero, 6000);
 
-  if (localStorage.getItem(FIREBASE_URL_KEY)) {
-    await pullFromFirebase(false);
-    setInterval(() => {
-      if (!isSyncingCloud) pullFromFirebase(false);
-    }, 12000);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !isSyncingCloud) pullFromFirebase(false);
-    });
-  }
-
-  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
-    document.getElementById("adminFabBtn").classList.add("show");
-  }
   if (localStorage.getItem('isiraDarkMode') === 'true') {
     document.body.classList.add('dark-mode');
     updateMoonIcon(true);
@@ -1337,15 +1035,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 function persistState() {
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartState));
   localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favState));
-}
-
-function openAccountOrAdmin() {
-  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
-    openAdminPanel();
-  } else {
-    document.getElementById("adminLoginModal").classList.add("on");
-    setTimeout(() => document.getElementById("admUser").focus(), 100);
-  }
+  const soldOutIds = PRODUCTS.filter(p => p.soldOut).map(p => p.id);
+  localStorage.setItem(SOLDOUT_STORAGE_KEY, JSON.stringify(soldOutIds));
 }
 
 /* =========================================================================
@@ -1394,536 +1085,52 @@ function handleProductTap(e, id, allowQuickview = true) {
   }
 }
 
-async function toggleProductSoldOut(id) {
-  isSyncingCloud = true;
-  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
+function toggleProductSoldOut(id) {
+  const idx = PRODUCTS.findIndex(p => p.id === id);
+  if (idx === -1) return;
 
-  try {
-    if (fbUrl) {
-      try {
-        const res = await fetch(`${fbUrl}/isiraStore.json?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const remoteData = await res.json();
-          if (remoteData && Array.isArray(remoteData.products) && remoteData.products.length > 0) {
-            PRODUCTS = remoteData.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
-            if (remoteData.cfg) CFG = { ...DEFAULT_CFG, ...remoteData.cfg, currency: CFG.currency };
-            if (Array.isArray(remoteData.catCards)) CAT_CARDS = remoteData.catCards;
-            if (Array.isArray(remoteData.heroSlides)) HERO_SLIDES = remoteData.heroSlides;
-            normalizeStoreVisuals();
-          }
-        }
-      } catch (err) {
-        console.warn("No se pudo leer estado previo:", err);
-      }
-    }
+  PRODUCTS[idx].soldOut = !Boolean(PRODUCTS[idx].soldOut);
+  const isSoldOut = PRODUCTS[idx].soldOut;
+  const prodName = PRODUCTS[idx].name;
 
-    const idx = PRODUCTS.findIndex(p => p.id === id);
-    if (idx === -1) return;
-
-    PRODUCTS[idx].soldOut = !Boolean(PRODUCTS[idx].soldOut);
-    const isSoldOut = PRODUCTS[idx].soldOut;
-    const prodName = PRODUCTS[idx].name;
-
-    if (isSoldOut) {
-      cartState = cartState.filter(item => item.id !== id);
-      persistState();
-    }
-
-    const synced = await saveStoreCMS(false);
-    if (document.getElementById("adminPanelModal").classList.contains("on")) {
-      renderAdminCatalogList();
-    }
-
-    if (synced) {
-      showToast(isSoldOut
-        ? `🌐 "${prodName}" marcado AGOTADO para todos`
-        : `🌐 "${prodName}" DISPONIBLE nuevamente para todos`);
-    } else {
-      showToast(isSoldOut
-        ? `🚫 "${prodName}" marcado AGOTADO (guardado local)`
-        : `✓ "${prodName}" DISPONIBLE nuevamente`);
-    }
-  } finally {
-    isSyncingCloud = false;
-  }
-}
-
-/* =========================================================================
-   MOTOR CMS & SINCRONIZACIÓN GLOBAL
-   ========================================================================= */
-function loadStoreCMSFromLocal() {
-  try {
-    const raw = localStorage.getItem(STORE_DATA_KEY);
-    if (!raw) return;
-    const data = JSON.parse(raw);
-    if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
-    if (Array.isArray(data.products) && data.products.length > 0) {
-      PRODUCTS = data.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
-    }
-    if (Array.isArray(data.catCards) && data.catCards.length === 3) CAT_CARDS = data.catCards;
-    if (Array.isArray(data.heroSlides) && data.heroSlides.length > 0) HERO_SLIDES = data.heroSlides;
-    normalizeStoreVisuals();
-  } catch (err) {
-    console.warn("Error leyendo configuración local:", err);
-  }
-}
-
-async function saveStoreCMS(showNotice = true) {
-  normalizeStoreVisuals();
-  const cleanProducts = PRODUCTS.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
-  PRODUCTS = cleanProducts;
-
-  const payload = {
-    cfg: { whatsapp: CFG.whatsapp, logoImg: CFG.logoImg },
-    products: cleanProducts,
-    catCards: CAT_CARDS,
-    heroSlides: HERO_SLIDES,
-    updatedAt: Date.now()
-  };
-
-  try {
-    localStorage.setItem(STORE_DATA_KEY, JSON.stringify(payload));
-  } catch (e) {
-    showToast("Aviso: Imagen muy pesada para memoria local");
+  if (isSoldOut) {
+    cartState = cartState.filter(item => item.id !== id);
   }
 
-  applySiteVisualSettings();
-  renderCategories();
-  renderHero();
+  persistState();
   render();
   updateCartUI();
 
-  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
-  if (fbUrl) {
-    try {
-      const res = await fetch(`${fbUrl}/isiraStore.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) {
-        updateCloudBadge(true);
-        if (showNotice) showToast("✓ Guardado y sincronizado para todos");
-        return true;
-      }
-    } catch (err) {
-      updateCloudBadge(false);
-    }
-  }
-  if (showNotice) showToast("✓ Cambios guardados en la tienda");
-  return false;
+  showToast(isSoldOut
+    ? `🚫 "${prodName}" marcado AGOTADO`
+    : `✓ "${prodName}" DISPONIBLE nuevamente`);
 }
 
-async function pullFromFirebase(manual = false) {
-  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
-  if (!fbUrl) {
-    if (manual) showToast("Primero pega tu URL de Firebase");
-    return;
-  }
-  try {
-    const res = await fetch(`${fbUrl}/isiraStore.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("Error HTTP");
-    const data = await res.json();
-    if (data && Array.isArray(data.products) && data.products.length > 0) {
-      if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
-      PRODUCTS = data.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
-      if (Array.isArray(data.catCards)) CAT_CARDS = data.catCards;
-      if (Array.isArray(data.heroSlides)) HERO_SLIDES = data.heroSlides;
-      normalizeStoreVisuals();
-      localStorage.setItem(STORE_DATA_KEY, JSON.stringify({ ...data, cfg: { whatsapp: CFG.whatsapp, logoImg: CFG.logoImg }, catCards: CAT_CARDS, products: PRODUCTS }));
-
-      const soldOutIds = new Set(PRODUCTS.filter(p => p.soldOut).map(p => p.id));
-      const beforeLen = cartState.length;
-      cartState = cartState.filter(item => !soldOutIds.has(item.id));
-      if (cartState.length !== beforeLen) persistState();
-
-      applySiteVisualSettings();
-      renderCategories();
-      renderHero();
-      render();
-      updateCartUI();
-      updateCloudBadge(true);
-      if (manual) showToast("✓ Tienda actualizada desde la nube");
-    } else if (manual) {
-      showToast("Nube conectada (aún sin datos previos)");
-      updateCloudBadge(true);
-    }
-  } catch (err) {
-    updateCloudBadge(false);
-    if (manual) showToast("No se pudo conectar con esa URL de Firebase");
-  }
-}
-
-function updateCloudBadge(connected) {
-  const badge = document.getElementById("cloudSyncBadge");
-  if (!badge) return;
-  if (connected) {
-    badge.innerText = "🟢 Nube Firebase Activa";
-    badge.style.background = "rgba(255, 255, 255, 0.22)";
-  } else {
-    badge.innerText = "🟡 Guardado Local";
-    badge.style.background = "rgba(255,255,255,0.12)";
-  }
-}
-
-function applySiteVisualSettings() {
-  const logoSrc = sanitizeAssetPath(CFG.logoImg, "./isiracopia.jpg");
-  const logoEl = document.getElementById("headerLogoImg");
-  const favEl = document.getElementById("faviconLink");
-  const appleEl = document.getElementById("appleIconLink");
-  if (logoEl) logoEl.src = logoSrc;
-  if (favEl) favEl.href = logoSrc;
-  if (appleEl) appleEl.href = logoSrc;
-}
-
-/* =========================================================================
-   ACCESO SECRETO (5 TOQUES EN EL LOGO ISIRA -> USUARIO CINDY1)
-   ========================================================================= */
-let brandTapCount = 0;
-let brandTapTimer = null;
-
-function handleBrandTap(e) {
-  e.preventDefault();
-  brandTapCount++;
-  clearTimeout(brandTapTimer);
-  brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2200);
-
-  if (brandTapCount >= 5) {
-    brandTapCount = 0;
-    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
-      openAdminPanel();
-    } else {
-      document.getElementById("adminLoginModal").classList.add("on");
-      setTimeout(() => document.getElementById("admUser").focus(), 100);
-    }
-    return;
-  }
-  filterCat("Todos");
-}
-
-function closeAdminLogin() { document.getElementById("adminLoginModal").classList.remove("on"); }
-
-function handleAdminLogin(e) {
-  e.preventDefault();
-  const u = document.getElementById("admUser").value.trim();
-  const p = document.getElementById("admPass").value.trim();
-
-  if (u === ADMIN_CREDS.user && p === ADMIN_CREDS.pass) {
-    sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
-    closeAdminLogin();
-    document.getElementById("adminFabBtn").classList.add("show");
-    openAdminPanel();
-    showToast("¡Bienvenida, Cindy! Modo Editor activado");
-  } else {
-    showToast("Usuario o contraseña incorrectos");
-  }
-}
-
-function logoutAdmin() {
-  sessionStorage.removeItem(ADMIN_SESSION_KEY);
-  document.getElementById("adminFabBtn").classList.remove("show");
-  closeAdminPanel();
-  showToast("Sesión de editor cerrada");
-}
-
-function openAdminPanel() {
-  document.getElementById("adminPanelModal").classList.add("on");
-  updateTemplatePreview();
-  renderAdminCatalogList();
-  populateSiteSettingsEditor();
-  const fbUrl = localStorage.getItem(FIREBASE_URL_KEY) || "";
-  document.getElementById("firebaseUrlInput").value = fbUrl;
-  updateCloudBadge(Boolean(fbUrl));
-}
-
-function closeAdminPanel() { document.getElementById("adminPanelModal").classList.remove("on"); }
-
-function switchAdminTab(tabId, btn) {
-  document.querySelectorAll(".adm-sec").forEach(s => s.classList.remove("on"));
-  document.querySelectorAll(".adm-tab").forEach(t => t.classList.remove("on"));
-  document.getElementById(tabId).classList.add("on");
-  btn.classList.add("on");
-}
-
-function compressImageFile(file, maxWidth = 720, quality = 0.82) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxWidth / img.width);
-        const w = Math.round(img.width * scale);
-        const h = Math.round(img.height * scale);
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL("image/jpeg", quality));
-      };
-      img.onerror = reject;
-      img.src = ev.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-async function handleProductPhotoUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  showToast("Procesando imagen...");
-  try {
-    const compressedDataUrl = await compressImageFile(file, 720, 0.82);
-    document.getElementById("prodImgInput").value = compressedDataUrl;
-    updateTemplatePreview();
-    showToast("✓ Foto cargada en la plantilla");
-  } catch (err) {
-    showToast("Error al procesar la foto");
-  }
-}
-
-function buildProductCardHTML(p, isPreview = false) {
+function buildProductCardHTML(p) {
   const isSoldOut = Boolean(p.soldOut);
   return `
-    <div class="p ${isSoldOut ? 'sold-out' : ''}" ${isPreview ? '' : `onclick="handleProductTap(event, ${p.id}, false)"`}>
+    <div class="p ${isSoldOut ? 'sold-out' : ''}" onclick="handleProductTap(event, ${p.id}, false)">
       <div>
         <div class="tags-wrap">
           ${isSoldOut ? `<span class="tag tag-sold">Agotado</span>` : (p.tag ? `<span class="tag">${escapeHTML(p.tag)}</span>` : '')}
         </div>
-        <button class="heart ${!isPreview && favState.includes(p.id) ? 'on' : ''}" ${isPreview ? '' : `onclick="event.stopPropagation(); toggleFav(${p.id})"`} aria-label="Guardar en favoritos">♥</button>
-        <div class="ph" ${isPreview ? '' : `onclick="handleProductTap(event, ${p.id}, true)"`}>
+        <button class="heart ${favState.includes(p.id) ? 'on' : ''}" onclick="event.stopPropagation(); toggleFav(${p.id})" aria-label="Guardar en favoritos">♥</button>
+        <div class="ph" onclick="handleProductTap(event, ${p.id}, true)">
           ${getProductVisualHTML(p, false)}
           ${isSoldOut ? `<div class="sold-out-overlay"><span class="sold-out-badge">Agotado</span></div>` : ''}
         </div>
         <span class="p-cat">${escapeHTML(p.cat)}</span>
-        <h3>${escapeHTML(p.name || "Nombre del Producto")}</h3>
+        <h3>${escapeHTML(p.name)}</h3>
       </div>
       <div>
         <div class="pr">${formatPrice(p.price)}</div>
         ${isSoldOut
           ? `<button class="add sold-out-btn" disabled onclick="event.stopPropagation()">Agotado</button>`
-          : `<button class="add" ${isPreview ? '' : `onclick="event.stopPropagation(); addToCart(${p.id})"`}>Agregar</button>`
+          : `<button class="add" onclick="event.stopPropagation(); addToCart(${p.id})">Agregar</button>`
         }
       </div>
     </div>
   `;
-}
-
-function updateTemplatePreview() {
-  const demoProduct = {
-    id: 9999,
-    name: document.getElementById("prodNameInput").value.trim() || "Nuevo Perfume ISIRA",
-    cat: document.getElementById("prodCatInput").value || "Perfumes",
-    price: parseFloat(document.getElementById("prodPriceInput").value) || 59,
-    oldPrice: 0,
-    tag: document.getElementById("prodTagInput").value.trim(),
-    soldOut: false,
-    img: document.getElementById("prodImgInput").value.trim() || "121313.jpg"
-  };
-  document.getElementById("templatePreviewContainer").innerHTML = buildProductCardHTML(demoProduct, true);
-}
-
-async function saveProductFromTemplate() {
-  const editId = parseInt(document.getElementById("editProdId").value);
-  const name = document.getElementById("prodNameInput").value.trim();
-  const cat = document.getElementById("prodCatInput").value;
-  const price = parseFloat(document.getElementById("prodPriceInput").value) || 59;
-  const tag = document.getElementById("prodTagInput").value.trim();
-  const img = document.getElementById("prodImgInput").value.trim() || "121313.jpg";
-  const desc = document.getElementById("prodDescInput").value.trim() || "Producto exclusivo de la colección ISIRA.";
-
-  if (!name || isNaN(price) || price <= 0) {
-    showToast("Escribe el nombre y un precio válido");
-    return;
-  }
-
-  if (editId) {
-    const idx = PRODUCTS.findIndex(p => p.id === editId);
-    if (idx !== -1) {
-      PRODUCTS[idx] = { ...PRODUCTS[idx], name, cat, price, oldPrice: 0, tag, img, desc };
-    }
-  } else {
-    const maxId = PRODUCTS.reduce((max, p) => Math.max(max, p.id), 0);
-    PRODUCTS.unshift({ id: maxId + 1, name, cat, price, oldPrice: 0, tag, soldOut: false, img, desc });
-  }
-
-  await saveStoreCMS(true);
-  resetProductTemplateForm();
-  renderAdminCatalogList();
-}
-
-function resetProductTemplateForm() {
-  document.getElementById("editProdId").value = "";
-  document.getElementById("formProdHeading").innerText = "Crear Nuevo Producto en el Catálogo";
-  document.getElementById("saveProdBtn").innerText = "✨ Publicar en la Tienda";
-  document.getElementById("cancelEditProdBtn").style.display = "none";
-  document.getElementById("prodNameInput").value = "";
-  document.getElementById("prodCatInput").value = "Perfumes";
-  document.getElementById("prodTagInput").value = "Nuevo";
-  document.getElementById("prodPriceInput").value = "59";
-  document.getElementById("prodImgInput").value = "121313.jpg";
-  document.getElementById("prodDescInput").value = "";
-  updateTemplatePreview();
-}
-
-function renderAdminCatalogList() {
-  document.getElementById("admProdCount").innerText = PRODUCTS.length;
-  const listEl = document.getElementById("admProdList");
-  listEl.innerHTML = PRODUCTS.map(p => `
-    <div class="adm-prod-item">
-      <img src="${p.img}" alt="${escapeHTML(p.name)}" style="${p.soldOut ? 'filter:grayscale(35%) brightness(0.95); opacity:0.84;' : ''}">
-      <div style="min-width:0;">
-        <div style="font-size:10px; text-transform:uppercase; color:var(--mut); font-weight:700;">${escapeHTML(p.cat)} ${p.soldOut ? '• <span style="color:#ef4444;">AGOTADO</span>' : (p.tag ? `• ${escapeHTML(p.tag)}` : '')}</div>
-        <div style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(p.name)}</div>
-        <div style="color:var(--fg); font-weight:700; font-size:13px;">S/. ${Number(p.price).toFixed(2)}</div>
-      </div>
-      <div class="adm-prod-actions">
-        <button type="button" class="adm-btn sm gold" onclick="loadProductIntoTemplate(${p.id})">✏️ Editar</button>
-        <button type="button" class="adm-btn danger" onclick="deleteProductAdmin(${p.id})">🗑️ Borrar</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-function loadProductIntoTemplate(id) {
-  const p = PRODUCTS.find(item => item.id === id);
-  if (!p) return;
-  document.getElementById("editProdId").value = p.id;
-  document.getElementById("formProdHeading").innerText = `Editando: ${p.name}`;
-  document.getElementById("saveProdBtn").innerText = "💾 Guardar Cambios del Producto";
-  document.getElementById("cancelEditProdBtn").style.display = "inline-flex";
-
-  document.getElementById("prodNameInput").value = p.name;
-  document.getElementById("prodCatInput").value = p.cat;
-  document.getElementById("prodTagInput").value = p.tag || "";
-  document.getElementById("prodPriceInput").value = p.price;
-  document.getElementById("prodImgInput").value = p.img;
-  document.getElementById("prodDescInput").value = p.desc || "";
-
-  updateTemplatePreview();
-  const firstTabBtn = document.querySelector(".adm-tabs .adm-tab");
-  switchAdminTab("tabAdd", firstTabBtn);
-}
-
-async function deleteProductAdmin(id) {
-  if (!confirm("¿Segura que quieres eliminar este producto de la tienda?")) return;
-  PRODUCTS = PRODUCTS.filter(p => p.id !== id);
-  await saveStoreCMS(true);
-  renderAdminCatalogList();
-}
-
-async function restoreDefaultCatalog() {
-  if (!confirm("¿Restaurar todos los productos y precios originales de fábrica?")) return;
-  PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-  CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
-  CFG.logoImg = DEFAULT_CFG.logoImg;
-  await saveStoreCMS(true);
-  renderAdminCatalogList();
-}
-
-function populateSiteSettingsEditor() {
-  document.getElementById("siteWaInput").value = CFG.whatsapp;
-  document.getElementById("admLogoPreview").src = CFG.logoImg;
-
-  const catEd = document.getElementById("admCatImagesEditor");
-  catEd.innerHTML = CAT_CARDS.map((c, idx) => `
-    <div class="img-mini-row">
-      <img id="admCatPrev_${idx}" src="${c.img}" alt="${escapeHTML(c.name)}">
-      <div style="flex:1;">
-        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Categoría: ${escapeHTML(c.name)}</div>
-        <label class="file-upload-btn" style="padding:7px 10px; font-size:11px;">
-          📸 Cambiar foto de ${escapeHTML(c.name)}
-          <input type="file" accept="image/*" style="display:none;" onchange="handleCatImageUpload(event, ${idx})">
-        </label>
-      </div>
-    </div>
-  `).join("");
-
-  const heroEd = document.getElementById("admHeroSlidesEditor");
-  heroEd.innerHTML = HERO_SLIDES.map((s, idx) => `
-    <div style="border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px; background:var(--bg);">
-      <div style="font-size:12px; font-weight:700; color:var(--fg); margin-bottom:8px;">Banner #${idx + 1} (${escapeHTML(s.cat)})</div>
-      <div class="img-mini-row">
-        <img id="admHeroPrev_${idx}" src="${s.img}" alt="Banner ${idx + 1}">
-        <div style="flex:1;">
-          <label class="file-upload-btn" style="padding:7px 10px; font-size:11px;">
-            📸 Cambiar foto del Banner #${idx + 1}
-            <input type="file" accept="image/*" style="display:none;" onchange="handleHeroImageUpload(event, ${idx})">
-          </label>
-        </div>
-      </div>
-      <div class="adm-row-2">
-        <div class="adm-field"><label>Título</label><input type="text" id="admHeroTitle_${idx}" value="${escapeHTML(s.title)}"></div>
-        <div class="adm-field"><label>Texto del Botón</label><input type="text" id="admHeroBtn_${idx}" value="${escapeHTML(s.btn)}"></div>
-      </div>
-      <div class="adm-field" style="margin-bottom:0;"><label>Descripción</label><input type="text" id="admHeroDesc_${idx}" value="${escapeHTML(s.desc)}"></div>
-    </div>
-  `).join("");
-}
-
-async function handleSiteImageUpload(e, target) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const dataUrl = await compressImageFile(file, 720, 0.82);
-  if (target === "logo") {
-    CFG.logoImg = dataUrl;
-    document.getElementById("admLogoPreview").src = dataUrl;
-  }
-  showToast("Imagen lista (presiona Guardar abajo)");
-}
-
-async function handleCatImageUpload(e, idx) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const dataUrl = await compressImageFile(file, 640, 0.82);
-  CAT_CARDS[idx].img = dataUrl;
-  document.getElementById(`admCatPrev_${idx}`).src = dataUrl;
-  showToast("Foto de categoría lista");
-}
-
-async function handleHeroImageUpload(e, idx) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const dataUrl = await compressImageFile(file, 720, 0.82);
-  HERO_SLIDES[idx].img = dataUrl;
-  document.getElementById(`admHeroPrev_${idx}`).src = dataUrl;
-  showToast(`Foto de Banner #${idx + 1} lista`);
-}
-
-async function saveSiteSettingsFromAdmin() {
-  CFG.whatsapp = document.getElementById("siteWaInput").value.trim() || DEFAULT_CFG.whatsapp;
-  HERO_SLIDES.forEach((s, idx) => {
-    s.title = document.getElementById(`admHeroTitle_${idx}`).value.trim() || s.title;
-    s.btn = document.getElementById(`admHeroBtn_${idx}`).value.trim() || s.btn;
-    s.desc = document.getElementById(`admHeroDesc_${idx}`).value.trim() || s.desc;
-  });
-  await saveStoreCMS(true);
-}
-
-async function saveAndSyncFirebase() {
-  const url = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
-  if (!url || !url.startsWith("https://")) {
-    showToast("Ingresa una URL válida de Firebase (https://...)");
-    return;
-  }
-  localStorage.setItem(FIREBASE_URL_KEY, url);
-  await saveStoreCMS(true);
-}
-
-function downloadUpdatedHTML() {
-  const docClone = document.documentElement.cloneNode(true);
-  docClone.querySelectorAll(".adm-ov, .ov, .qvw").forEach(el => el.classList.remove("on", "show"));
-  const fab = docClone.querySelector("#adminFabBtn");
-  if (fab) fab.classList.remove("show");
-  const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
-  const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "index.html";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast("✓ Archivo index.html descargado");
 }
 
 function toggleCurrency() {
@@ -2045,16 +1252,12 @@ function renderFilterPills() {
 
 function renderCategories() {
   const catsContainer = document.getElementById("cats");
-  catsContainer.innerHTML = CAT_CARDS.map((c, idx) => {
-    const fallback = idx === 0 ? "./mujerlabios.jpg" : "./mujeralas.jpg";
-    const imgSrc = sanitizeAssetPath(c.img, fallback);
-    return `
-      <button class="cat" onclick="filterCat('${c.name}')">
-        <img class="ci" src="${imgSrc}" onerror="this.onerror=null;this.src='${fallback}';" alt="${escapeHTML(c.name)}">
-        <span>${c.name}</span>
-      </button>
-    `;
-  }).join("");
+  catsContainer.innerHTML = CAT_CARDS.map(c => `
+    <button class="cat" onclick="filterCat('${c.name}')">
+      <img class="ci" src="${c.img}" alt="${escapeHTML(c.name)}">
+      <span>${c.name}</span>
+    </button>
+  `).join("");
 }
 
 function renderHero() {
@@ -2130,7 +1333,7 @@ function render() {
     return;
   }
 
-  grid.innerHTML = list.map(p => buildProductCardHTML(p, false)).join("");
+  grid.innerHTML = list.map(p => buildProductCardHTML(p)).join("");
   document.getElementById("fc").innerText = favState.length;
 }
 
