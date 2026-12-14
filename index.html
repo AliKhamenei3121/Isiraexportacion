@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>ISIRA | Alta Perfumería & Comercio Nacional Perú</title>
-  <link rel="icon" id="faviconLink" href="isiracopia.jpg" type="image/jpeg">
-  <link rel="shortcut icon" href="isiracopia.jpg" type="image/jpeg">
-  <link rel="apple-touch-icon" id="appleIconLink" href="isiracopia.jpg">
-  <meta property="og:image" content="isiracopia.jpg">
+  <link rel="icon" id="faviconLink" href="./isiracopia.jpg" type="image/jpeg">
+  <link rel="shortcut icon" href="./isiracopia.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" id="appleIconLink" href="./isiracopia.jpg">
+  <meta property="og:image" content="./isiracopia.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -103,6 +103,7 @@
       border: 1.5px solid var(--hdr-gold);
       box-shadow: 0 3px 12px rgba(184, 137, 58, 0.22);
       transition: transform 0.25s ease;
+      background: #141113;
     }
     .brand-link:hover .brand-img { transform: scale(1.05); }
 
@@ -344,9 +345,9 @@
     }
 
     .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
-    .cat { aspect-ratio: 4/5; background: var(--card); border-radius: 16px; position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 18px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; cursor: pointer; border: 0; transition: transform 0.3s, box-shadow 0.3s; }
-    .cat .ci { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s; }
-    .cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 40%, rgba(10,10,14,0.86)); }
+    .cat { aspect-ratio: 4/5; background: #141113; border-radius: 16px; position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 18px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; cursor: pointer; border: 0; transition: transform 0.3s, box-shadow 0.3s; }
+    .cat .ci { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; z-index: 0; }
+    .cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 40%, rgba(10,10,14,0.86)); pointer-events: none; }
     .cat span { position: relative; z-index: 2; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.6); text-align: left; }
     .cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.16); }
     .cat:hover .ci { transform: scale(1.07); }
@@ -750,7 +751,7 @@
 <header>
   <div class="header-inner">
     <a class="brand-link" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA Perú">
-      <img src="isiracopia.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
+      <img src="./isiracopia.jpg" onerror="this.onerror=null;this.src='isiracopia.jpg';" alt="ISIRA" class="brand-img" id="headerLogoImg">
       <span class="brand-title">ISIRA</span>
     </a>
 
@@ -1092,7 +1093,7 @@
         <div class="adm-card-box">
           <h4>2. Logo Principal</h4>
           <div class="img-mini-row">
-            <img id="admLogoPreview" src="isiracopia.jpg" alt="Logo">
+            <img id="admLogoPreview" src="./isiracopia.jpg" alt="Logo">
             <div style="flex:1;">
               <label class="file-upload-btn">
                 📸 Cambiar foto del Logo ISIRA
@@ -1146,7 +1147,7 @@
 <script>
 /* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
 const ADMIN_CREDS = { user: "Cindy1", pass: "ingeneriademinas" };
-const STORE_DATA_KEY = "isiraStoreCMS_v5";
+const STORE_DATA_KEY = "isiraStoreCMS_v6";
 const FIREBASE_URL_KEY = "isiraFirebaseUrl_v1";
 const ADMIN_SESSION_KEY = "isiraAdminLogged_v1";
 
@@ -1159,16 +1160,16 @@ const DEFAULT_CFG = {
   currency: "PEN",
   tasaUSD: 3.75,
   whatsapp: "51908732482",
-  logoImg: "isiracopia.jpg"
+  logoImg: "./isiracopia.jpg"
 };
 let CFG = { ...DEFAULT_CFG };
 
 const CATEGORIES = ["Todos", "Perfumes"];
 
 const DEFAULT_CAT_CARDS = [
-  { name: "Perfumes", img: "alashombre.jpg" },
-  { name: "Sets de regalo", img: "4foto.jpg" },
-  { name: "Tecnología", img: "mujeralas.jpg" }
+  { name: "Perfumes", img: "./mujerlabios.jpg" },
+  { name: "Sets de regalo", img: "./mujeralas.jpg" },
+  { name: "Tecnología", img: "./mujeralas.jpg" }
 ];
 let CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
 
@@ -1241,6 +1242,26 @@ const DEFAULT_PRODUCTS = [
 
 let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 
+function sanitizeAssetPath(src, fallback) {
+  if (!src) return fallback;
+  if (src.startsWith("data:")) return src;
+  const brokenFiles = ["alashombre.jpg", "4foto.jpg", "logoisira.jpg", "logo.jpg"];
+  const cleanName = src.replace(/^\.\//, "").toLowerCase();
+  if (brokenFiles.includes(cleanName)) return fallback;
+  return src;
+}
+
+function normalizeStoreVisuals() {
+  CFG.logoImg = sanitizeAssetPath(CFG.logoImg, "./isiracopia.jpg");
+  if (!Array.isArray(CAT_CARDS) || CAT_CARDS.length !== 3) {
+    CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
+  } else {
+    CAT_CARDS[0].img = sanitizeAssetPath(CAT_CARDS[0].img, "./mujerlabios.jpg");
+    CAT_CARDS[1].img = sanitizeAssetPath(CAT_CARDS[1].img, "./mujeralas.jpg");
+    CAT_CARDS[2].img = sanitizeAssetPath(CAT_CARDS[2].img, "./mujeralas.jpg");
+  }
+}
+
 function formatPrice(penAmount) {
   const val = Number(penAmount) || 0;
   if (CFG.currency === "USD") {
@@ -1271,8 +1292,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   localStorage.removeItem("isiraStoreCMS_v2");
   localStorage.removeItem("isiraStoreCMS_v3");
   localStorage.removeItem("isiraStoreCMS_v4");
+  localStorage.removeItem("isiraStoreCMS_v5");
 
   loadStoreCMSFromLocal();
+  normalizeStoreVisuals();
 
   try {
     cartState = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
@@ -1386,6 +1409,7 @@ async function toggleProductSoldOut(id) {
             if (remoteData.cfg) CFG = { ...DEFAULT_CFG, ...remoteData.cfg, currency: CFG.currency };
             if (Array.isArray(remoteData.catCards)) CAT_CARDS = remoteData.catCards;
             if (Array.isArray(remoteData.heroSlides)) HERO_SLIDES = remoteData.heroSlides;
+            normalizeStoreVisuals();
           }
         }
       } catch (err) {
@@ -1438,12 +1462,14 @@ function loadStoreCMSFromLocal() {
     }
     if (Array.isArray(data.catCards) && data.catCards.length === 3) CAT_CARDS = data.catCards;
     if (Array.isArray(data.heroSlides) && data.heroSlides.length > 0) HERO_SLIDES = data.heroSlides;
+    normalizeStoreVisuals();
   } catch (err) {
     console.warn("Error leyendo configuración local:", err);
   }
 }
 
 async function saveStoreCMS(showNotice = true) {
+  normalizeStoreVisuals();
   const cleanProducts = PRODUCTS.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
   PRODUCTS = cleanProducts;
 
@@ -1503,7 +1529,8 @@ async function pullFromFirebase(manual = false) {
       PRODUCTS = data.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
       if (Array.isArray(data.catCards)) CAT_CARDS = data.catCards;
       if (Array.isArray(data.heroSlides)) HERO_SLIDES = data.heroSlides;
-      localStorage.setItem(STORE_DATA_KEY, JSON.stringify({ ...data, products: PRODUCTS }));
+      normalizeStoreVisuals();
+      localStorage.setItem(STORE_DATA_KEY, JSON.stringify({ ...data, cfg: { whatsapp: CFG.whatsapp, logoImg: CFG.logoImg }, catCards: CAT_CARDS, products: PRODUCTS }));
 
       const soldOutIds = new Set(PRODUCTS.filter(p => p.soldOut).map(p => p.id));
       const beforeLen = cartState.length;
@@ -1540,7 +1567,7 @@ function updateCloudBadge(connected) {
 }
 
 function applySiteVisualSettings() {
-  const logoSrc = CFG.logoImg || DEFAULT_CFG.logoImg;
+  const logoSrc = sanitizeAssetPath(CFG.logoImg, "./isiracopia.jpg");
   const logoEl = document.getElementById("headerLogoImg");
   const favEl = document.getElementById("faviconLink");
   const appleEl = document.getElementById("appleIconLink");
@@ -1789,6 +1816,8 @@ async function deleteProductAdmin(id) {
 async function restoreDefaultCatalog() {
   if (!confirm("¿Restaurar todos los productos y precios originales de fábrica?")) return;
   PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
+  CFG.logoImg = DEFAULT_CFG.logoImg;
   await saveStoreCMS(true);
   renderAdminCatalogList();
 }
@@ -2016,12 +2045,16 @@ function renderFilterPills() {
 
 function renderCategories() {
   const catsContainer = document.getElementById("cats");
-  catsContainer.innerHTML = CAT_CARDS.map(c => `
-    <button class="cat" onclick="filterCat('${c.name}')">
-      <div class="ci" style="background-image:url('${c.img}')"></div>
-      <span>${c.name}</span>
-    </button>
-  `).join("");
+  catsContainer.innerHTML = CAT_CARDS.map((c, idx) => {
+    const fallback = idx === 0 ? "./mujerlabios.jpg" : "./mujeralas.jpg";
+    const imgSrc = sanitizeAssetPath(c.img, fallback);
+    return `
+      <button class="cat" onclick="filterCat('${c.name}')">
+        <img class="ci" src="${imgSrc}" onerror="this.onerror=null;this.src='${fallback}';" alt="${escapeHTML(c.name)}">
+        <span>${c.name}</span>
+      </button>
+    `;
+  }).join("");
 }
 
 function renderHero() {
