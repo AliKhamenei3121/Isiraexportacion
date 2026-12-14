@@ -352,6 +352,15 @@
     .cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.16); }
     .cat:hover .ci { transform: scale(1.07); }
 
+    /* Recorta el marco blanco de la captura de Sets de regalo */
+    .cat.crop-frame .ci {
+      transform: scale(1.14);
+      transform-origin: center 54%;
+    }
+    .cat.crop-frame:hover .ci {
+      transform: scale(1.2);
+    }
+
     @media(max-width: 767px) {
       .cats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .cat { padding: 10px 8px; font-size: 9px; border-radius: 12px; letter-spacing: 0.05em; }
@@ -1252,12 +1261,15 @@ function renderFilterPills() {
 
 function renderCategories() {
   const catsContainer = document.getElementById("cats");
-  catsContainer.innerHTML = CAT_CARDS.map(c => `
-    <button class="cat" onclick="filterCat('${c.name}')">
-      <img class="ci" src="${c.img}" alt="${escapeHTML(c.name)}">
-      <span>${c.name}</span>
-    </button>
-  `).join("");
+  catsContainer.innerHTML = CAT_CARDS.map(c => {
+    const isGiftSet = c.name === "Sets de regalo";
+    return `
+      <button class="cat ${isGiftSet ? 'crop-frame' : ''}" onclick="filterCat('${c.name}')">
+        <img class="ci" src="${c.img}" alt="${escapeHTML(c.name)}">
+        ${isGiftSet ? '' : `<span>${c.name}</span>`}
+      </button>
+    `;
+  }).join("");
 }
 
 function renderHero() {
